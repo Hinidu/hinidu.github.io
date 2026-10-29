@@ -1,0 +1,1430 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>My Father's Work</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Father's Work">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#16201c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<style>
+/* Layout: one column "storybook" page, story text in a serif, controls pinned to the thumb zone. */
+:root {
+  --bg: #e9ece6; --paper: #f7f8f4; --ink: #1c2420; --muted: #5f6b64; --line: #c9d0c8;
+  --accent: #7d2a25; --accent-ink: #fff; --brass: #8a6d22; --panel: #e1e7e0; --secret: #20160f;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --sans: -apple-system, system-ui, "Segoe UI", Roboto, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #101513; --paper: #171e1b; --ink: #e3e7e1; --muted: #98a59d; --line: #2c3833;
+  --accent: #c9574c; --accent-ink: #fff; --brass: #cfac55; --panel: #1f2925; --secret: #0b0806; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #101513; --paper: #171e1b; --ink: #e3e7e1; --muted: #98a59d; --line: #2c3833;
+  --accent: #c9574c; --accent-ink: #fff; --brass: #cfac55; --panel: #1f2925; --secret: #0b0806; color-scheme: dark; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { height: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 var(--sans); -webkit-text-size-adjust: 100%; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); background: var(--bg); z-index: 10; }
+.wrap { max-width: 680px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: calc(env(safe-area-inset-top, 0px) + 8px) calc(env(safe-area-inset-bottom, 0px) + 24px); }
+h1, h2 { font-family: var(--serif); font-weight: 600; text-wrap: balance; margin: 0; }
+h1 { font-size: 1.9rem; letter-spacing: .01em; }
+h2 { font-size: 1.25rem; }
+.eyebrow { font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--brass); outline-offset: 2px; }
+.btn { display: block; width: 100%; text-align: left; padding: 14px 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--paper); font-size: 1rem; line-height: 1.35; }
+.btn:active { transform: translateY(1px); }
+.btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.btn .num { display: inline-block; min-width: 1.7em; font-weight: 700; color: var(--accent); }
+.btn.primary .num { color: inherit; }
+.row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.stack { display: grid; gap: 10px; }
+.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); display: flex; gap: 8px; align-items: center; padding-block: 8px; border-bottom: 1px solid var(--line); margin-bottom: 14px; }
+.bar .title { flex: 1; min-width: 0; font-family: var(--serif); font-size: 1.02rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.chip { border: 1px solid var(--line); background: var(--paper); border-radius: 999px; padding: 7px 13px; font-size: .9rem; white-space: nowrap; }
+.chip[disabled] { opacity: .4; }
+.story { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 18px 18px 8px; font-family: var(--serif); font-size: 1.08rem; line-height: 1.6; overflow-wrap: anywhere; }
+.story p { margin: 0 0 12px; }
+.pname { font-family: var(--sans); font-size: .7rem; color: var(--muted); letter-spacing: .08em; margin-bottom: 8px; }
+.panel { font-family: var(--sans); font-size: .96rem; line-height: 1.5; background: var(--panel); border-radius: 10px; padding: 12px 14px; margin: 0 0 12px; border-left: 4px solid var(--brass); }
+.panel .ph { font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: var(--brass); font-weight: 700; margin-bottom: 4px; }
+.note { font-family: var(--sans); font-size: .8rem; color: var(--muted); margin: 0 0 10px; }
+.banner { font-family: var(--sans); font-weight: 700; color: var(--accent); letter-spacing: .1em; text-transform: uppercase; font-size: .8rem; margin: 0 0 10px; }
+.icon { font-family: var(--sans); font-size: .82em; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 0 5px; white-space: nowrap; }
+.ilink { font-family: var(--sans); font-size: .85em; font-weight: 700; background: var(--accent); color: var(--accent-ink); border: 0; border-radius: 6px; padding: 1px 7px; margin: 0 2px; }
+.choices { margin-top: 14px; display: grid; gap: 10px; }
+.hint { font-size: .88rem; color: var(--muted); }
+label.field { display: grid; gap: 4px; font-size: .9rem; color: var(--muted); }
+input[type=text], input[type=password], input[type=number], input[inputmode] { width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--paper); font-size: 1.05rem; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; flex: none; }
+.seg button { border: 0; background: var(--paper); padding: 11px 13px; }
+.seg button[aria-pressed=true] { background: var(--accent); color: var(--accent-ink); }
+.player { display: grid; grid-template-columns: 1.6em 1fr auto auto; gap: 8px; align-items: center; }
+.player .seat { font-weight: 700; color: var(--muted); text-align: center; }
+.x { border: 1px solid var(--line); background: var(--paper); border-radius: 10px; padding: 11px 13px; }
+.scen { display: grid; gap: 8px; }
+.scen button { text-align: left; padding: 14px 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--paper); }
+.scen button[aria-pressed=true] { border-color: var(--accent); box-shadow: inset 0 0 0 2px var(--accent); }
+.scen b { font-family: var(--serif); font-size: 1.1rem; display: block; }
+.scen span { font-size: .85rem; color: var(--muted); }
+.secret { position: fixed; inset: 0; z-index: 20; background: var(--secret); color: #efe6da; display: grid; place-items: center; padding: max(24px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(24px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); }
+.secret .card { max-width: 460px; display: grid; gap: 18px; text-align: center; }
+.secret .lock { font-size: .75rem; letter-spacing: .2em; text-transform: uppercase; color: #cfac55; }
+.secret p { font-family: var(--serif); font-size: 1.25rem; line-height: 1.5; margin: 0; }
+.secret .btn { text-align: center; background: #c9574c; color: #fff; border: 0; }
+.err { color: var(--accent); font-size: .9rem; }
+.status { font-size: .8rem; color: var(--muted); }
+.ok { color: #3d7a4a; }
+.cover h1 { font-size: 2.3rem; margin-top: 8vh; }
+.muted { color: var(--muted); }
+.sep { height: 1px; background: var(--line); margin: 18px 0; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap" id="app"><p class="muted">Загрузка…</p></div>
+<div class="secret" id="secret" hidden></div>
+<script>
+(function(){// My Father's Work storybook engine: a line-by-line JavaScript port of
+// mfw_engine.py (which replays the companion app's logic, web build MFW_25_09 v1.8).
+// Python tuples are plain arrays, Python lists (Harlowe arrays) are HL.
+'use strict';
+
+class HL extends Array {
+  toJSON() { return { $L: Array.from(this) }; }
+}
+const hl = (a) => { const r = new HL(); for (const x of a) r.push(x); return r; };
+
+class Reject extends Error {}
+class Unknown extends Error {}
+
+const own = (o, k) => o != null && Object.prototype.hasOwnProperty.call(o, k);
+const nobj = (o) => Object.assign(Object.create(null), o || {});
+const isList = (x) => x instanceof HL;
+const isSym = (x) => Array.isArray(x) && !(x instanceof HL);
+const isStr = (x) => typeof x === 'string';
+const isNum = (x) => typeof x === 'number';
+const isBool = (x) => typeof x === 'boolean';
+const get = (o, k, d) => (k in o ? o[k] : d);   // o is a null-prototype object
+const trunc = Math.trunc;
+
+// ------------------------------------------------------------ data
+function decodeData(e) {
+  const atoms = e.atoms, nodes = e.nodes, res = new Array(nodes.length);
+  const v = (c) => (c & 1 ? atoms[(c - 1) / 2] : res[c / 2]);
+  for (let i = 0; i < nodes.length; i++) {
+    const n = nodes[i];
+    if (n[0] === 'D') {
+      const o = Object.create(null);
+      for (let j = 1; j < n.length; j += 2) o[v(n[j])] = v(n[j + 1]);
+      res[i] = o;
+    } else {
+      const a = new Array(n.length);
+      for (let j = 0; j < n.length; j++) a[j] = v(n[j]);
+      res[i] = a;
+    }
+  }
+  return v(e.root);
+}
+
+const SCEN = {
+  disease: ['TheCostofDiseaseEng', 'Preparations-TCOD'],
+  fear: ['FearoftheUnknownEng', 'ScenarioBox-FOTU'],
+  war: ['ATimeofWarEng', 'ATOW-Preparations'],
+};
+const CLS2SCEN = { TheCostofDiseaseEng: 'disease', FearoftheUnknownEng: 'fear', ATimeofWarEng: 'war' };
+
+let TR = null, TRC = null, END_OF_ROUND = {};
+function setTranslation(t) {
+  TR = t && t.TR ? new Map(Object.entries(t.TR)) : null;
+  TRC = t && t.TRC ? new Map(Object.entries(t.TRC)) : null;
+  if (TR && !TR.size) TR = null;
+  if (TRC && !TRC.size) TRC = null;
+}
+function setEOR(e) { END_OF_ROUND = e || {}; }
+const tr = (t) => (TR && TR.has(t) ? TR.get(t) : t);
+
+// ------------------------------------------------------------ randomness
+let RNG = {
+  randint: (a, b) => { if (b < a) throw new Error('empty range'); return a + Math.floor(Math.random() * (b - a + 1)); },
+  randrange: (n) => { if (n <= 0) throw new Error('empty range'); return Math.floor(Math.random() * n); },
+  choice(seq) { if (!seq.length) throw new Error('Cannot choose from an empty sequence'); return seq[this.randrange(seq.length)]; },
+  shuffle(l) { for (let i = l.length - 1; i > 0; i--) { const j = this.randrange(i + 1); [l[i], l[j]] = [l[j], l[i]]; } },
+};
+function setRNG(r) { RNG = r; }
+
+// ------------------------------------------------------------ Russian grammar
+const CASES = ['gen', 'dat', 'acc', 'ins', 'pre'];
+const FLEETING = { 'Павел': 'Павл', 'Лев': 'Льв', 'Пётр': 'Петр' };
+const W = '[\\p{L}\\p{N}_\\p{M}]';
+const reEsc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+function decline(name, cas, gender) {
+  if (!/^[А-ЯЁ][а-яё]+$/.test(name)) return name;
+  const i = CASES.indexOf(cas), last = name[name.length - 1];
+  let st = name.slice(0, -1);
+  if (last === 'а') {
+    const c = st[st.length - 1];
+    return [st + ('гкхжшщч'.includes(c) ? 'и' : 'ы'), st + 'е', st + 'у', st + ('жшщчц'.includes(c) ? 'ей' : 'ой'), st + 'е'][i];
+  }
+  if (last === 'я') {
+    if (st.endsWith('и')) return [st + 'и', st + 'и', st + 'ю', st + 'ей', st + 'и'][i];
+    return [st + 'и', st + 'е', st + 'ю', st + (st.endsWith('ь') ? 'ёй' : 'ей'), st + 'е'][i];
+  }
+  if (last === 'й') return [st + 'я', st + 'ю', st + 'я', st + 'ем', st + (st.endsWith('и') ? 'и' : 'е')][i];
+  if (last === 'ь') {
+    if (gender === 'f') return [st + 'и', st + 'и', name, name + 'ю', st + 'и'][i];
+    if (gender === 'm') return [st + 'я', st + 'ю', st + 'я', st + 'ем', st + 'е'][i];
+    return name;
+  }
+  if ('бвгдзклмнпрстфхжшщчц'.includes(last) && gender !== 'f') {
+    st = own(FLEETING, name) ? FLEETING[name] : name;
+    return [st + 'а', st + 'у', st + 'а', st + ('жшщчц'.includes(last) ? 'ем' : 'ом'), st + 'е'][i];
+  }
+  return name;
+}
+
+function grammar(t, names, genders) {
+  const pl = [];
+  names.forEach((n, i) => { if (n) pl.push([n, i < genders.length ? genders[i] : '']); });
+  const pos = [];
+  for (const [n, g] of pl) {
+    const re = new RegExp('(?<!' + W + ')' + reEsc(n) + '(?!' + W + ')', 'gu');
+    let m; while ((m = re.exec(t))) { pos.push([m.index, m.index + m[0].length, g]); if (!m[0].length) re.lastIndex++; }
+  }
+  pos.sort((a, b) => a[0] - b[0] || a[1] - b[1] || (a[2] < b[2] ? -1 : a[2] > b[2] ? 1 : 0));
+  t = t.replace(/\{(>?)([^{}|]*\|[^{}]*)\}/g, (all, fwd, body, p) => {
+    const alts = body.split('|'), end = p + all.length;
+    const hits = fwd ? pos.filter((x) => x[0] >= end) : pos.filter((x) => x[1] <= p);
+    const g = hits.length ? (fwd ? hits[0] : hits[hits.length - 1])[2] : '';
+    return g === 'f' ? alts[1] : g === 'm' ? alts[0] : (alts.length > 2 ? alts[2] : alts[0]);
+  });
+  if (pl.length) {
+    const gm = {}; for (const [n, g] of pl) gm[n] = g;
+    const alt = Object.keys(gm).sort((a, b) => b.length - a.length).map(reEsc).join('|');
+    const re = new RegExp('\\{(' + CASES.join('|') + ')\\}(\\s*(?:\\*\\*)?)(' + alt + ')(?!' + W + ')', 'gu');
+    t = t.replace(re, (a, c, sp, n) => sp + decline(n, c, gm[n]));
+  }
+  return t.replace(new RegExp('\\{(' + CASES.join('|') + ')\\}', 'g'), '');
+}
+
+// ------------------------------------------------------------ values
+function s32(v) { return isNum(v) && v >= 2 ** 31 && v < 2 ** 32 ? v - 2 ** 32 : v; }
+
+function fmtG(v) {
+  if (!isFinite(v)) return isNaN(v) ? 'nan' : (v > 0 ? 'inf' : '-inf');
+  if (v === 0) return '0';
+  let s = v.toExponential(5); let [m, ex] = s.split('e'); let e = parseInt(ex, 10);
+  if (e < -4 || e >= 6) {
+    m = m.includes('.') ? m.replace(/\.?0+$/, '') : m;
+    return m + 'e' + (e < 0 ? '-' : '+') + String(Math.abs(e)).padStart(2, '0');
+  }
+  s = v.toFixed(Math.max(0, 5 - e));
+  return s.includes('.') ? s.replace(/\.?0+$/, '') : s;
+}
+
+function pyRepr(v) {
+  if (v == null) return 'None';
+  if (isBool(v)) return v ? 'True' : 'False';
+  if (isStr(v)) return "'" + v.replace(/\\/g, '\\\\').replace(/'/g, "\\'") + "'";
+  if (isNum(v)) return Number.isInteger(v) ? String(v) : String(v);
+  if (isList(v)) return '[' + v.map(pyRepr).join(', ') + ']';
+  if (Array.isArray(v)) return '(' + v.map(pyRepr).join(', ') + (v.length === 1 ? ',' : '') + ')';
+  return String(v);
+}
+
+function to_str(v) {
+  if (v == null) return '';
+  if (isBool(v)) return v ? 'true' : 'false';
+  if (isNum(v)) return Number.isInteger(v) ? String(v) : fmtG(v);
+  if (isList(v)) return v.map(to_str).join(', ');
+  if (isStr(v)) return v;
+  return pyRepr(v);
+}
+
+function tidy(t) {
+  t = t.replace(/<sprite="?([^" >]+)"?[^>]*>/g, (a, n) => '[' + n.replace(/_?Icon$|^S\d_/g, '') + ']');
+  t = t.replace(/<\/?b>/g, '**');
+  t = t.replace(/<\/?(align|line-height|size|color|i|u|font|mark|voffset|indent)[^>]*>/g, '');
+  return t.replace(/\n{3,}/g, '\n\n');
+}
+
+const RE_INT = /^\s*[+-]?\d+\s*$/;
+const RE_FLOAT = /^\s*[+-]?(\d+\.?\d*([eE][+-]?\d+)?|\.\d+([eE][+-]?\d+)?|inf(inity)?|nan)\s*$/i;
+function to_num(v) {
+  if (isBool(v)) return v ? 1 : 0;
+  if (isNum(v)) return v;
+  if (v == null || v === '') return 0;
+  const s = isStr(v) ? v : to_str(v);
+  if (!isStr(v)) return 0;
+  if (RE_INT.test(s)) return parseInt(s.trim(), 10);
+  if (RE_FLOAT.test(s)) { const t = s.trim().toLowerCase().replace(/^\+/, ''); return /inf/.test(t) ? (t[0] === '-' ? -Infinity : Infinity) : /nan/.test(t) ? NaN : parseFloat(t); }
+  return 0;
+}
+
+function truthy(v) {
+  if (isBool(v)) return v;
+  if (isNum(v)) return v !== 0;
+  if (v == null) return false;
+  if (isStr(v)) return v !== '';
+  return true;
+}
+
+// Python ==
+function pyEq(a, b) {
+  if ((isNum(a) || isBool(a)) && (isNum(b) || isBool(b))) return Number(a) === Number(b);
+  if (isStr(a) && isStr(b)) return a === b;
+  if (a == null || b == null) return a == null && b == null;
+  if (Array.isArray(a) && Array.isArray(b)) {
+    if (isList(a) !== isList(b) || a.length !== b.length) return false;
+    for (let i = 0; i < a.length; i++) if (!pyEq(a[i], b[i])) return false;
+    return true;
+  }
+  return false;
+}
+
+function sv_eq(a, b) {
+  if (isList(a) || isList(b)) return pyEq(a, b);
+  if (isBool(a) || isBool(b)) return truthy(a) === truthy(b);
+  if (isNum(a) && isNum(b)) return a === b;
+  if (isStr(a) && isStr(b)) return a === b;
+  if (a == null || b == null) return (isStr(a) || isStr(b)) ? ((a || '') === (b || '')) : to_num(a) === to_num(b);
+  const [sv, nv] = isStr(a) ? [a, b] : [b, a];
+  if (isStr(sv) && isNum(nv)) return /^\s*-?\d+(\.\d+)?\s*$/.test(sv) && parseFloat(sv) === nv;
+  return false;
+}
+
+function pyReplace(t, a, b) {
+  if (a === '') return b + Array.from(t).join(b) + b;
+  return t.split(a).join(b);
+}
+
+function sv_sub(a, b) {
+  if (isList(a)) {
+    const rm = isList(b) ? b : [b];
+    return hl(a.filter((x) => !rm.some((r) => sv_eq(x, r))));
+  }
+  if (isStr(a) && isStr(b)) return pyReplace(a, b, '');
+  return to_num(a) - to_num(b);
+}
+
+function sv_index(c, key) {
+  const seq = isList(c) ? c : Array.from(to_str(c));
+  let i;
+  if (isStr(key)) {
+    const k = key.trim();
+    if (k === 'length') return seq.length;
+    if (k === 'last') i = seq.length;
+    else if (k.endsWith('last')) {
+      const m = k.match(/^\d+/); if (!m) throw new Error('bad index ' + k);
+      i = seq.length + 1 - parseInt(m[0], 10);
+    } else if (/^\d+(st|nd|rd|th)$/.test(k)) i = parseInt(k, 10);
+    else i = trunc(to_num(k));
+  } else i = trunc(to_num(key));
+  if (i < 0) i = seq.length + 1 + i;
+  if (i >= 1 && i <= seq.length) return seq[i - 1];
+  throw new Unknown('index ' + pyRepr(key) + ' of ' + pyRepr(c));
+}
+
+function sv_add(a, b) {
+  if (isStr(a) || isStr(b)) return to_str(a) + to_str(b);
+  if (isList(a) && isList(b)) return hl([...a, ...b]);
+  return to_num(a) + to_num(b);
+}
+
+function pyIdx(l, i) {
+  if (i < 0) i += l.length;
+  if (i < 0 || i >= l.length) throw new Error('list index out of range');
+  return l[i];
+}
+const floorDiv = (a, b) => Math.floor(a / b);
+const pyMod = (a, b) => a - b * Math.floor(a / b);
+function pyRound(x) {
+  const f = Math.floor(x), d = x - f;
+  if (d > 0.5) return f + 1; if (d < 0.5) return f;
+  return f % 2 === 0 ? f : f + 1;
+}
+function pyStrip(t, chars) {
+  if (chars == null) return t.trim();
+  let a = 0, b = t.length;
+  while (a < b && chars.includes(t[a])) a++;
+  while (b > a && chars.includes(t[b - 1])) b--;
+  return t.slice(a, b);
+}
+function pySlice(arr, a, b) {
+  const n = arr.length;
+  const norm = (x) => (x < 0 ? Math.max(0, n + x) : Math.min(n, x));
+  return arr.slice(norm(a), b === undefined ? n : norm(b));
+}
+function big(a) { return BigInt(trunc(a)); }
+
+// Hand-written passage (C# List<int> locals), mirrors the original exactly.
+function _fp_fate_hub(eng, out) {
+  const v = eng.st.vars;
+  const fate = [1, 2, 3, 4, 5, 6];
+  for (const [vr, k] of [['fp10vp', 1], ['fpresearch2', 2], ['fpsanity3', 3], ['fpcreepy3', 4]])
+    if (to_num(get(v, vr, 0)) === 1) fate.splice(fate.indexOf(k), 1);
+  v.fpfate = hl(fate);
+  const pool = fate.slice();
+  for (const p of 'ABCDE')
+    if (to_num(get(v, 'pl' + p, 0)) === 0 && pool.length) v['pl' + p] = pool.splice(RNG.randrange(pool.length), 1)[0];
+  out.push(['goto', 'FPFateAssignHub']);
+}
+const OVERRIDES = { 'FearoftheUnknownEng|FPFateHub': _fp_fate_hub };
+
+function copyCtx(ctx) {
+  return {
+    vars: Object.create(ctx.vars), this: nobj(ctx.this), rets: nobj(ctx.rets),
+    style: (ctx.style || []).slice(), ui: nobj(ctx.ui),
+  };
+}
+function flat(o) { const r = Object.create(null); for (const k in o) r[k] = o[k]; return r; }
+
+// ------------------------------------------------------------ engine
+class Engine {
+  constructor(st, data) {
+    this.st = st;
+    this.d = data;
+    this.var_by_off = this.d.vars;
+    this.pnames = Object.create(null);
+    for (const k in this.d.passages) this.pnames[String(this.d.passages[k])] = k;
+  }
+
+  pn_of(coro) {
+    const m = /passage(\d+)_/.exec(coro);
+    return m ? (m[1] in this.pnames ? this.pnames[m[1]] : null) : null;
+  }
+
+  dv(v, ctx) { return isStr(v) && ctx._disp ? tr(v) : v; }
+
+  ev(x, ctx) {
+    if (!isSym(x)) return s32(x);
+    const k = x[0];
+    if (k === 'lit') {
+      if (!ctx._disp) return x[1];
+      if (TRC) { const kk = ctx.pn + '\u0001' + x[1]; if (ctx.pn != null && TRC.has(kk)) return TRC.get(kk); }
+      return tr(x[1]);
+    }
+    if (k === 'box') return this.ev(x[1], ctx);
+    if (k === 'ptr') {
+      const b = x[1], off = x[2];
+      if (b === 'STORY.56' && off in this.var_by_off) return this.dv(get(ctx.vars, this.var_by_off[off], 0), ctx);
+      if (b.startsWith('STORY.56.') && off === 0) {
+        const o = parseInt(b.split('.').pop(), 10);
+        return this.dv(get(ctx.vars, o in this.var_by_off ? this.var_by_off[o] : '?', 0), ctx);
+      }
+      if (b.startsWith('R:')) {
+        if (b in ctx.rets) return ctx.rets[b];
+        throw new Unknown('result ' + b);
+      }
+      if (b.startsWith('RT47275#') && this.st.cls === 'TheCostofDiseaseEng') {
+        const vals = [...'ABCDE'].map((c) => to_num(get(ctx.vars, 'play' + c, 0)));
+        const mx = Math.max(...vals); return vals.filter((v) => v === mx).length;
+      }
+      if (b.startsWith('RT')) {
+        if (b in this.d.delegates && off === 0) return ['deleg', this.d.delegates[b]];
+        if (b in this.d.arrays && off === 0) {
+          const els = this.d.arrays[b]; const out = new HL();
+          const keys = Object.keys(els).map(Number).filter((k2) => k2 >= 16).sort((p, q) => p - q);
+          for (const kk of keys) {
+            const v = this.ev(els[kk], ctx);
+            if (isSym(v) && v.length && v[0] === 'spread') out.push(...(isList(v[1]) ? v[1] : Array.from(to_str(v[1]))));
+            else out.push(v);
+          }
+          return out;
+        }
+        return ['obj', b];
+      }
+      if (b.startsWith('M:')) return ['deleg', b.slice(2)];
+      if (b.startsWith('TI:')) return this.static(b, off);
+      if (b === 'STORY') return ['story'];
+      if (b.startsWith('I:')) return ['inst', b.slice(2)];
+      return ['obj', b, off];
+    }
+    if (k === 'fn') {
+      const short = x[1].split('::').pop();
+      if ((short === 'random' || short === 'either' || short === 'shuffled') && ctx._rc) {
+        const key = JSON.stringify(x); const n = ctx._rn[key] || 0; ctx._rn[key] = n + 1;
+        const rk = key + '\u0001' + n;
+        if (!ctx._rc.has(rk)) ctx._rc.set(rk, this.fn(x[1], x[2], ctx));
+        return ctx._rc.get(rk);
+      }
+      return this.fn(x[1], x[2], ctx);
+    }
+    if (k === 'cmp') {
+      let a = this.ev(x[2], ctx), b = this.ev(x[3], ctx);
+      if (isSym(a) || isSym(b)) {
+        let r;
+        if (x[1] === 'eq' || x[1] === 'ne') r = pyEq(a, b);
+        else throw new Unknown('cmp ' + pyRepr(x));
+        return (x[1] === 'eq' ? r : !r) ? 1 : 0;
+      }
+      a = to_num(a); b = to_num(b);
+      const op = x[1].split('_')[0];
+      const r = { eq: a === b, ne: a !== b, lt: a < b, gt: a > b, le: a <= b, ge: a >= b }[op];
+      return r ? 1 : 0;
+    }
+    if (k === 'not') return truthy(this.ev(x[1], ctx)) ? 0 : 1;
+    if (k === 'and' || k === 'or' || k === 'xor' || k === 'add' || k === 'sub' || k === 'mul' || k === 'shl' || k === 'shr_u' || k === 'shr_s') {
+      let a = this.ev(x[1], ctx), b = this.ev(x[2], ctx);
+      a = (isBool(a) || isStr(a)) ? (truthy(a) ? 1 : 0) : to_num(a);
+      b = (isBool(b) || isStr(b)) ? (truthy(b) ? 1 : 0) : to_num(b);
+      switch (k) {
+        case 'and': return Number(big(a) & big(b));
+        case 'or': return Number(big(a) | big(b));
+        case 'xor': return Number(big(a) ^ big(b));
+        case 'add': return a + b;
+        case 'sub': return a - b;
+        case 'mul': return a * b;
+        case 'shl': return Number(big(a) << big(b));
+        default: return Number(big(a) >> big(b));
+      }
+    }
+    if (k === 'fld' && x[1] === 'STORY') {
+      const sf = ctx.storyf !== undefined ? ctx.storyf : (this.st.storyf || {});
+      const kk = String(x[2]);
+      return own(sf, kk) ? sf[kk] : 1;
+    }
+    if (k === 'fld') return get(ctx.this, x[2], 0);
+    if (k === 'part') return this.ev(x[1], ctx);
+    if (k === 'select') return truthy(this.ev(x[1], ctx)) ? this.ev(x[2], ctx) : this.ev(x[3], ctx);
+    if (k === 'conv') return this.ev(x[2], ctx);
+    if (k === 'load') {
+      const addr = x[1]; let base = addr, offv = 0;
+      if (isSym(addr) && addr[0] === 'add') {
+        const a1 = addr[1], a2 = addr[2];
+        if (!isSym(a2)) { base = a1; offv = s32(a2); }
+        else if (!isSym(a1)) { base = a2; offv = s32(a1); }
+        else {
+          const v1 = this.ev(a1, ctx), v2 = this.ev(a2, ctx);
+          if (isList(v1) && (isNum(v2) || isBool(v2)) && Number.isInteger(Number(v2))) return pyIdx(v1, floorDiv(Number(v2) - 16, 4));
+          if (isList(v2) && (isNum(v1) || isBool(v1)) && Number.isInteger(Number(v1))) return pyIdx(v2, floorDiv(Number(v1) - 16, 4));
+          throw new Unknown('load ' + pyRepr(x).slice(0, 120));
+        }
+      }
+      const v = this.ev(base, ctx);
+      if (isList(v)) {
+        if (offv === 8) return v;
+        if (offv === 12) return v.length;
+        if (offv >= 16) return pyIdx(v, floorDiv(offv - 16, 4));
+      }
+      if (offv === 8 && !isSym(v)) return v;
+      throw new Unknown('load ' + pyRepr(x).slice(0, 120));
+    }
+    throw new Unknown('expr ' + pyRepr(x).slice(0, 200));
+  }
+
+  static(b, off) {
+    const parts = b.slice(3).split('.');
+    const ti = parseInt(parts[0], 10);
+    const tn = this.d.typenames || {};
+    const tname = ti in tn ? tn[ti] : '';
+    const g = this.st.globals;
+    const sts = this.d.statics && ti in this.d.statics ? this.d.statics[ti] : {};
+    const ifs = this.d.instfields && ti in this.d.instfields ? this.d.instfields[ti] : {};
+    if (parts.length === 3 && parts[1] === '92' && off === 0) {
+      const p2 = parseInt(parts[2], 10);
+      const nm = p2 in sts ? sts[p2] : '';
+      if (own(g, nm)) return g[nm];
+      return ['static', tname, nm || parts[2]];
+    }
+    if (parts.length === 4 && parts[1] === '92' && off === 0) {
+      const p3 = parseInt(parts[3], 10);
+      const nm = p3 in ifs ? ifs[p3] : '';
+      if (nm === 'valueString') return own(this.st.popup, 'valueString') ? this.st.popup.valueString : '';
+      if (nm === 'valueNumber') return own(this.st.popup, 'valueNumber') ? this.st.popup.valueNumber : 0;
+      return ['ui', tname, nm || parts[3]];
+    }
+    return ['static', b, off];
+  }
+
+  disp(x, ctx) {
+    const had = '_disp' in ctx, old = ctx._disp;
+    ctx._disp = !!TR;
+    try { return tr(to_str(this.ev(x, ctx))); }
+    finally { if (!had || old == null) delete ctx._disp; else ctx._disp = old; }
+  }
+
+  fn(name, args, ctx) {
+    const m = name.split('::').pop();
+    const A = (i) => this.ev(args[i], ctx);
+    if ((m === 'op_Implicit' || m === 'op_Explicit') && args.length === 1) return A(0);
+    if (m === 'op_Equality') return sv_eq(A(0), A(1));
+    if (m === 'op_Inequality') return !sv_eq(A(0), A(1));
+    if (m === 'op_Addition') return sv_add(A(0), A(1));
+    if (m === 'op_Subtraction') return sv_sub(A(0), A(1));
+    if (m === 'get_Item') return sv_index(A(0), A(1));
+    if (m === 'ToString') return to_str(A(0));
+    if (name === 'Int32::Parse') return trunc(to_num(A(0)));
+    if (m === 'op_Multiply') return to_num(A(0)) * to_num(A(1));
+    if (m === 'op_Division') { const b = to_num(A(1)); return b ? to_num(A(0)) / b : 0; }
+    if (m === 'op_Modulus') { const b = to_num(A(1)); return b ? pyMod(to_num(A(0)), b) : 0; }
+    if (m === 'op_GreaterThan') return to_num(A(0)) > to_num(A(1));
+    if (m === 'op_LessThan') return to_num(A(0)) < to_num(A(1));
+    if (m === 'op_GreaterThanOrEqual') return to_num(A(0)) >= to_num(A(1));
+    if (m === 'op_LessThanOrEqual') return to_num(A(0)) <= to_num(A(1));
+    if (m === 'op_UnaryNegation') return -to_num(A(0));
+    if (m === 'Concat') return args.map((a) => to_str(this.ev(a, ctx))).join('');
+    if (name.startsWith('String::')) {
+      const vals = args.map((a) => this.ev(a, ctx));
+      const t = vals.length ? to_str(vals[0]) : '';
+      if (m === 'Replace') return pyReplace(t, to_str(vals[1]), to_str(vals[2]));
+      if (m === 'Contains') return t.includes(to_str(vals[1]));
+      if (m === 'ToLower') return t.toLowerCase();
+      if (m === 'ToUpper') return t.toUpperCase();
+      if (m === 'Trim') return t.trim();
+      if (m === 'get_Length') return Array.from(t).length;
+      if (m === 'Substring') {
+        const cs = Array.from(t), a = trunc(vals[1]);
+        return (vals.length === 2 ? pySlice(cs, a) : pySlice(cs, a, a + trunc(vals[2]))).join('');
+      }
+      if (m === 'IndexOf') { const cs = Array.from(t), s = to_str(vals[1]); const i = t.indexOf(s); return i < 0 ? -1 : Array.from(t.slice(0, i)).length + 0 * cs.length; }
+      if (m === 'StartsWith') return t.startsWith(to_str(vals[1]));
+      if (m === 'EndsWith') return t.endsWith(to_str(vals[1]));
+      if (m === 'op_Equality' || m === 'Equals') return t === to_str(vals[1]);
+      if (m === 'op_Inequality') return t !== to_str(vals[1]);
+      if (m === 'IsNullOrEmpty') return t === '';
+      if (m === 'Format') { const fa = vals.slice(1).map(to_str); return t.replace(/\{(\d+)\}/g, (a, n) => fa[+n]); }
+    }
+    if (m === 'Parse') return trunc(to_num(A(0)));
+    if (m === 'ToString') return to_str(A(0));
+    if (name.includes('HarloweRuntimeMacros') || name.includes('Macros')) {
+      const vals = args.slice(1).map((a) => this.ev(a, ctx));
+      const one = vals.length === 1 && isList(vals[0]) ? vals[0] : vals;
+      if (m === 'random') return RNG.randint(trunc(to_num(vals[0])), trunc(to_num(vals[1])));
+      if (m === 'either') return RNG.choice(one);
+      if (m === 'max') { if (!one.length) throw new Error('max() arg is an empty sequence'); return Math.max(...one.map(to_num)); }
+      if (m === 'min') { if (!one.length) throw new Error('min() arg is an empty sequence'); return Math.min(...one.map(to_num)); }
+      if (m === 'a') return vals.length === 1 && isList(vals[0]) ? vals[0] : hl(vals);
+      if (m === 'shuffled') { const l = hl(one); RNG.shuffle(l); return l; }
+      if (m === 'round') return pyRound(to_num(vals[0]));
+      if (m === 'num') return to_num(vals[0]);
+      if (m === 'text') return to_str(vals[0]);
+    }
+    if (m === 'Max' || m === 'Min') {
+      let vals = args.map((a) => this.ev(a, ctx));
+      if (vals.length === 1 && isList(vals[0])) vals = vals[0];
+      if (!vals.length) throw new Error('empty');
+      return (m === 'Max' ? Math.max : Math.min)(...vals.map(to_num));
+    }
+    if (m === 'get_Value') return A(0);
+    throw new Unknown('fn ' + name);
+  }
+
+  // ------------------------------------------------------------ execution
+  run_paths(paths, ctx, out, coro) {
+    let lastErr = null;
+    const rolls = new Map();
+    for (const [kind, evs, nxt] of paths) {
+      const tctx = copyCtx(ctx);
+      tctx._rc = rolls; tctx._rn = Object.create(null); tctx.pn = ctx.pn;
+      const tout = [];
+      try {
+        for (const e of evs) this.event(e, tctx, tout);
+      } catch (ex) {
+        if (ex instanceof Reject) continue;
+        if (ex instanceof Unknown) { lastErr = ex; continue; }
+        throw ex;
+      }
+      delete tctx._rc; delete tctx._rn;
+      tctx.vars = flat(tctx.vars);
+      Object.assign(ctx, tctx);
+      for (const it of tout) out.push(it);
+      if ('storyf' in tctx) { this.st.storyf = tctx.storyf; delete ctx.storyf; }
+      return [kind, nxt];
+    }
+    throw new Unknown('no matching branch in ' + coro + ' (' + (lastErr ? lastErr.message : 'None') + ')');
+  }
+
+  run_coro(name, out) {
+    if (!(name in this.d.coros)) { out.push(['note', '(no code for ' + name + ')']); return; }
+    const states = this.d.coros[name];
+    if (!this.st.ui) this.st.ui = Object.create(null);
+    const ctx = { vars: this.st.vars, this: Object.create(null), rets: Object.create(null), style: [], ui: this.st.ui, pn: this.pn_of(name) };
+    let s = 0, steps = 0;
+    while (true) {
+      steps++;
+      if (steps > 5000 || !(s in states)) { out.push(['note', '(stopped at state ' + s + ' of ' + name + ')']); break; }
+      const [kind, nxt] = this.run_paths(states[s], ctx, out, name);
+      if (kind !== 'yield') break;
+      s = nxt;
+    }
+    this.st.vars = ctx.vars; this.st.ui = ctx.ui;
+  }
+
+  event(e, ctx, out) {
+    const k = e[0];
+    if (k === 'cond') {
+      if (truthy(this.ev(e[1], ctx)) !== e[2]) throw new Reject();
+    } else if (k === 'set') {
+      ctx.vars[e[1]] = this.ev(e[2], ctx);
+    } else if (k === 'storyset') {
+      if (ctx.storyf === undefined) ctx.storyf = Object.assign({}, this.st.storyf || {});
+      ctx.storyf[String(e[1])] = this.ev(e[2], ctx);
+    } else if (k === 'thisset') {
+      try { ctx.this[e[1]] = this.ev(e[2], ctx); }
+      catch (ex) { if (ex instanceof Unknown) ctx.this[e[1]] = null; else throw ex; }
+    } else if (k === 'uiset') {
+      const base = e[1], off = e[2];
+      const parts = base.slice(3).split('.'); const ti = parseInt(parts[0], 10);
+      const tname = this.d.typenames && ti in this.d.typenames ? this.d.typenames[ti] : '?';
+      let nm;
+      if (parts.length === 2) { const s = this.d.statics && ti in this.d.statics ? this.d.statics[ti] : {}; nm = off in s ? s[off] : 'static@' + off; }
+      else { const s = this.d.instfields && ti in this.d.instfields ? this.d.instfields[ti] : {}; nm = off in s ? s[off] : 'f' + off; }
+      let v;
+      try { v = this.ev(e[3], ctx); } catch (ex) { if (ex instanceof Unknown) v = null; else throw ex; }
+      if (!ctx.ui) ctx.ui = Object.create(null);
+      ctx.ui[tname + '.' + nm] = v;
+      if (tname === 'GLOBALS' && own(this.st.globals, nm)) this.st.globals[nm] = v;
+    } else if (k === 'call') {
+      this.call(e[1], e[2], e[3], ctx, out);
+    }
+  }
+
+  call(name, args, ret, ctx, out) {
+    const m = name.split('::').pop();
+    const rkey = 'R:' + ret[1] + '#' + ret[2];
+    const V = (i) => (i < args.length ? this.ev(args[i], ctx) : null);
+    const D = (i) => (i < args.length ? this.disp(args[i], ctx) : '');
+    let val = null;
+    const sty = () => (ctx.style || (ctx.style = []));
+    if (name === 'Story::text' || name === 'Story::lineBreak') {
+      const t = name === 'Story::text' ? D(1) : '\n';
+      const s = sty();
+      if (s.includes('setupStyleEvnt')) out.push(['setupevt', t]);
+      else if (s.includes('setupStyle')) out.push(['setup', t]);
+      else if (s.includes('hubTitle') || s.includes('hubDetails')) out.push(['hub', t]);
+      else out.push(['text', t]);
+    } else if (name === 'ScopeEnd') {
+      const s = sty(); if (s.length) s.pop();
+    } else if (name.startsWith('SINVOKE:')) {
+      const parts = name.slice('SINVOKE:TI:'.length).split('.');
+      const ti = parseInt(parts[0], 10), off = parts.length > 2 ? parseInt(parts[2], 10) : 0;
+      const s = this.d.statics && ti in this.d.statics ? this.d.statics[ti] : {};
+      let evName = off in s ? s[off] : '?';
+      const vals = args.filter((a) => !(isSym(a) && a[0] === 'ptr' && String(a[1]).startsWith('MR:'))).map((a) => this.ev(a, ctx));
+      if (evName === '?') evName = vals.length === 4 ? 'S_OnSetSpecialSetup' : (vals.length === 2 && isStr(vals[0])) ? 'S_OnEndOfGeneration' : '?';
+      if (evName === 'S_OnSetSpecialSetup') out.push(['special', tr(to_str(vals[0])), tr(to_str(vals[3])), to_str(vals[2])]);
+      else if (evName === 'S_OnEndOfGeneration') out.push(['note', '[END OF GENERATION popup] ' + to_str(vals[0])]);
+      else if (evName === 's_OnPlayVO' || evName === 's_OnSetIconSpriteName') { /* sound/icon only */ }
+      else out.push(['note', '(app call ' + evName + ' ' + pyRepr(hl(vals)) + ')']);
+    } else if (name === 'Story::link') {
+      out.push(['link', D(1), V(2), args.length > 3 ? V(3) : null]);
+    } else if (name === 'Story::styleScope' || name === 'Story::htmlTag') {
+      if (name === 'Story::styleScope') sty().push(to_str(V(1)));
+      else {
+        const t = args.length > 1 ? to_str(V(1)) : '';
+        const z = pyStrip(t, '<>/ ');
+        if (z.startsWith('br') || z.startsWith('hr')) out.push(['text', '\n']);
+      }
+    } else if (name === 'Story::abort') {
+      const tgt = args.slice(1).map((a) => this.ev(a, ctx)).filter((t) => isStr(t) && t);
+      out.push(['goto', tgt.length ? tgt[0] : null]);
+    } else if (name === 'Story::passage') {
+      out.push(['include', to_str(V(1))]);
+    } else if (m === 'enchantHook') {
+      out.push(['enchant', to_str(V(1)), V(2), V(3)]);
+    } else if (m === 'enchant') {
+      out.push(['enchant', D(1), V(2), V(3)]);
+    } else if (m === 'enchantIntoLink') {
+      out.push(['enchantlink', to_str(V(1)), args.length > 2 ? V(2) : null]);
+    } else if ((m === 'either' || m === 'Range') && ctx._rc && ctx._rc.has(rkey + '\u0001' + 0)) {
+      val = ctx._rc.get(rkey + '\u0001' + 0);
+    } else if (m === 'either') {
+      const vals = args.filter((a) => !(isSym(a) && a[0] === 'ptr' && String(a[1]).startsWith('STORY'))).map((a) => this.ev(a, ctx));
+      const fl = vals.length === 1 && isList(vals[0]) ? vals[0] : vals;
+      val = fl.length ? RNG.choice(fl) : '';
+    } else if (name === 'Random::Range') {
+      const a = to_num(V(0)), b = to_num(V(1));
+      val = b > a ? RNG.randint(trunc(a), trunc(b) - 1) : trunc(a);
+    } else if (m === 'op_Explicit' && name.includes('Spread')) {
+      val = ['spread', V(0)];
+    } else if (m === 'OnGenerationBtn') {
+      out.push(['input', to_str(V(1)), D(2), to_str(V(3))]);
+    } else if (m === 'OnShowBidding') {
+      out.push(['bid', to_str(V(1)), V(2)]);
+    } else if (m === 'ShowEventPopup') {
+      out.push(['note', '*** SPECIAL EVENT ***']);
+    } else if (m === 'CheckProgress') {
+      out.push(['progress', to_str(V(1)), to_str(V(2))]);
+    } else if (m === 'SetupItemObtain') {
+      out.push(['popup', D(1), D(2)]);
+    } else if (m === 'EnableDisableContinueBtn') {
+      if (truthy(V(1))) {
+        if (this.st.winner_set) out.push(['note', '*** THE END (the app now offers to save/share this ending) ***']);
+        else out.push(['endgame']);
+      }
+    } else if (m === 'ChangeView') {
+      const tgt = args.length > 1 && isSym(args[1]) && args[1][0] === 'ptr' ? args[1][1] : '';
+      if (String(tgt).endsWith('.100')) out.push(['endgame']);
+    } else if (m === 'PassageValueString') {
+      val = own(this.st.popup, 'valueString') ? this.st.popup.valueString : '';
+    } else if (m === 'PassageValueNumber') {
+      val = own(this.st.popup, 'valueNumber') ? this.st.popup.valueNumber : 0;
+    } else if (m === '.ctor' && name.includes('DisplayClass')) {
+      // nothing
+    } else if (m === 'SetEndOfRound') {
+      out.push(['special', tr('End of Round'), D(1) + '\n' + D(4), to_str(V(3))]);
+    } else if (m === 'Clear' || m === 'SetLocationIndicatorIcon' || m === 'Log' || m === 'OnEndOfRound' || m === 'OnPlayVOAudioFile') {
+      if (m === 'OnEndOfRound') out.push(['progress_text', args.slice(1).map((a) => to_str(this.ev(a, ctx)))]);
+    } else {
+      out.push(['note', '(app call ' + name + ')']);
+    }
+    if ((m === 'either' || m === 'Range') && ctx._rc) ctx._rc.set(rkey + '\u0001' + 0, val);
+    ctx.rets[rkey] = val;
+  }
+
+  // ------------------------------------------------------------ screens
+  enter(passage) {
+    const st = this.st;
+    st.passage = passage; st.screen = []; st.popup_request = null;
+    this.render_passage(passage, st.screen);
+    this.post_process();
+  }
+
+  render_passage(passage, screen, depth = 0) {
+    const n = passage in this.d.passages ? this.d.passages[passage] : undefined;
+    if (n === undefined) { screen.push(['note', '(unknown passage ' + pyRepr(passage) + ')']); return; }
+    const out = [];
+    const ov = OVERRIDES[this.st.cls + '|' + passage];
+    if (ov) ov(this, out);
+    else this.run_coro('passage' + n + '_Main', out);
+    for (const item of out) {
+      if (item[0] === 'include' && depth < 5) this.render_passage(item[1], screen, depth + 1);
+      else screen.push(item);
+    }
+  }
+
+  run_action(action, screen) {
+    if (isSym(action) && action[0] === 'deleg') {
+      const nm = action[1];
+      if (nm in this.d.coros) { const out = []; this.run_coro(nm, out); screen.push(...out); return; }
+      if (nm in this.d.lambdas) {
+        const paths = this.d.lambdas[nm].map((evs) => ['end', evs, null]);
+        if (!this.st.ui) this.st.ui = Object.create(null);
+        const ctx = { vars: this.st.vars, this: Object.create(null), rets: Object.create(null), style: [], ui: this.st.ui, pn: this.pn_of(nm) };
+        const out = [];
+        this.run_paths(paths, ctx, out, nm);
+        this.st.vars = ctx.vars; this.st.ui = ctx.ui;
+        for (const it of out) {
+          if (it[0] === 'enchant') this.run_action(it[3], screen);
+          else screen.push(it);
+        }
+        return;
+      }
+      screen.push(['note', '(missing action ' + nm + ')']);
+    }
+  }
+
+  post_process() {
+    const gotos = this.st.screen.filter((it) => it[0] === 'goto' && it[1]);
+    if (gotos.length) this.enter(gotos[0][1]);
+  }
+
+  buttons() {
+    const scr = this.st.screen, b = [];
+    scr.forEach((it, i) => {
+      if (it[0] === 'link') b.push(['link', i]);
+      else if (it[0] === 'enchant' && truthy(it[1]) && !to_str(it[1]).startsWith('h0')) b.push(['enchant', i]);
+      else if (it[0] === 'bid') b.push(['bid', i]);
+      else if (it[0] === 'progress') b.push(['progress', i]);
+      else if (it[0] === 'endgame') b.push(['endgame', i]);
+      else if (it[0] === 'special') b.push(['special', i]);
+    });
+    const ev = []; scr.forEach((it, i) => { if (it[0] === 'setupevt' && it[1].trim()) ev.push(i); });
+    if (ev.length) b.push(['setupcont', ev[ev.length - 1]]);
+    return b;
+  }
+
+  // Body lines (as mfw_engine.show) and the button list, before tidy/grammar.
+  screenLines() {
+    const st = this.st, scr = st.screen;
+    const bt = this.buttons(); const num = new Map(); bt.forEach(([kind, i], j) => num.set(i, j + 1));
+    const PANEL = ['setup', 'setupevt', 'hub'];
+    const kinds = scr.map((it) => it[0]);
+    const solid = scr.map((it) => !(it[0] === 'text' && !it[1].trim()));
+    const flow = []; scr.forEach((it, i) => { if (solid[i] && (it[0] === 'text' || PANEL.includes(it[0]))) flow.push(i); });
+    const prevFlowIdx = (i) => { let j = null; for (const f of flow) if (f < i) j = f; return j; };
+    const prev_flow = (i) => { const j = prevFlowIdx(i); return j !== null ? kinds[j] : 'text'; };
+    const next_solid = (i) => { for (let j = i + 1; j < scr.length; j++) if (solid[j]) return j; return null; };
+    for (let i = 0; i < scr.length; i++) {
+      if (!solid[i]) {
+        const p = prev_flow(i), n = next_solid(i);
+        if (PANEL.includes(p) && n !== null && (kinds[n] === p || (num.has(n) && prev_flow(n) === p))) kinds[i] = p;
+      }
+    }
+    const inline = new Map();
+    for (const i of num.keys()) if (flow.some((f) => f > i)) inline.set(i, prev_flow(i));
+    for (const i of num.keys()) {
+      const p = prevFlowIdx(i);
+      if (!inline.has(i) && p !== null && kinds[p] === 'text' && [...inline].some(([j, z]) => j < p && z === 'text')) inline.set(i, 'text');
+    }
+    const lines = ['=== ' + st.passage + ' ==='];
+    let buf = ''; const pan = { setup: '', setupevt: '', hub: '' };
+    const pyStripNL = (s) => pyStrip(s, '\n');
+    for (let i = 0; i < scr.length; i++) {
+      const it = scr[i], k = kinds[i];
+      if (PANEL.includes(k)) { pan[k] += it[1]; continue; }
+      if (inline.has(i)) {
+        const lbl = '[' + num.get(i) + '] ' + (it[0] === 'link' || it[0] === 'enchant' ? it[1] : '');
+        if (PANEL.includes(inline.get(i))) pan[inline.get(i)] += lbl.trim();
+        else buf += lbl.trim();
+        continue;
+      }
+      if (k === 'text') buf += it[1];
+      else {
+        if (buf.trim()) lines.push(pyStripNL(buf));
+        buf = '';
+        if (k === 'note') lines.push(it[1]);
+        else if (k === 'popup') lines.push('[POPUP] ' + it[1] + ': ' + it[2]);
+        else if (k === 'special') lines.push('[POPUP ' + it[1].toUpperCase() + '] ' + it[2]);
+        else if (k === 'input') lines.push('[INPUT REQUIRED] ' + it[2] + '  (type: ' + it[3] + ') -> use: input VALUE');
+      }
+    }
+    if (buf.trim()) lines.push(pyStripNL(buf));
+    if (pan.hub.trim()) lines.push('[HUB PANEL] ' + pan.hub.trim());
+    if (pan.setup.trim()) lines.push('[SETUP PANEL] ' + pan.setup.trim().replace('SETUP', '').trim());
+    if (pan.setupevt.trim()) lines.push('[SETUP POPUP] ' + pan.setupevt.trim().replace('SETUP', '').trim());
+    const blines = [];
+    bt.forEach(([kind, i], j0) => {
+      const j = j0 + 1, it = scr[i];
+      if (kind === 'link') blines.push('  [' + j + '] ' + it[1]);
+      else if (kind === 'enchant') blines.push('  [' + j + '] ' + it[1]);
+      else if (kind === 'bid') blines.push('  [' + j + '] ' + (truthy(it[2]) ? 'VOTE' : 'BID') + ': players secretly choose, then reveal together (3-2-1). Continue when revealed.');
+      else if (kind === 'progress') { const txt = END_OF_ROUND[it[1]]; blines.push('  [' + j + '] END OF ROUND' + (txt ? ': ' + txt : '') + ' -> continue'); }
+      else if (kind === 'endgame') blines.push('  [' + j + "] Go to final scoring (enter each player's VP: scores A,B,C...)");
+      else if (kind === 'setupcont') blines.push('  [' + j + '] Continue (close the SETUP popup)');
+      else if (kind === 'special') blines.push('  [' + j + '] Confirm (close the ' + it[1] + ' popup)');
+    });
+    return { lines, blines, bt };
+  }
+
+  show() {
+    const { lines, blines } = this.screenLines();
+    const g = this.st.globals;
+    return grammar(tidy(lines.concat(blines).join('\n')), this.names(), g.genders || []);
+  }
+
+  choose(k) {
+    const st = this.st, bt = this.buttons();
+    if (!(k >= 1 && k <= bt.length)) throw new Error('no such button');
+    const [kind, i] = bt[k - 1], it = st.screen[i];
+    if (kind === 'link') {
+      const target = it[2], action = it[3];
+      if (isStr(target) && target) { this.enter(target); return; }
+      const nw = []; this.run_action(action, nw);
+      st.screen = st.screen.slice(0, i).concat(nw, st.screen.slice(i + 1));
+      this.post_process();
+    } else if (kind === 'enchant') {
+      const nw = []; this.run_action(it[3], nw);
+      st.screen = st.screen.slice(0, i).concat(nw, st.screen.slice(i + 1));
+      this.post_process();
+    } else if (kind === 'bid') this.enter(it[1]);
+    else if (kind === 'progress') this.enter(it[2]);
+    else if (kind === 'special') { if (it[3]) this.enter(it[3]); }
+    else if (kind === 'setupcont') {
+      const ui = st.ui || {};
+      const nxt = ui['ViewItemObtain.SetupPassagename'];
+      if (nxt) this.enter(nxt);
+      else st.screen = st.screen.filter((x) => x[0] !== 'setupevt');
+    } else if (kind === 'endgame') {
+      st.screen = [['note', 'Final scoring: run  scores STATE v1,v2,...  (VP per player in seat order: ' + this.names().join(', ') + ')']];
+    }
+  }
+
+  names() { const g = this.st.globals; return [...'ABCDE'].map((c) => g['name' + c]).slice(0, g.playerCount); }
+
+  input(value) {
+    const st = this.st;
+    const req = st.screen.filter((it) => it[0] === 'input');
+    if (!req.length) throw new Error('no input requested');
+    const [, passage, , typ] = req[req.length - 1];
+    if (typ === 'number') {
+      if (!RE_INT.test(String(value))) throw new Error('нужно целое число');
+      value = parseInt(String(value).trim(), 10);
+      if (value < 0) throw new Error('the app only accepts numbers >= 0');
+      st.popup.valueNumber = value;
+    } else st.popup.valueString = value;
+    st.answered = passage;
+    if (passage !== st.passage) this.enter(passage); else this.reenter(passage);
+    st.screen = st.screen.filter((it) => !(it[0] === 'input' && it[1] === passage));
+    delete st.answered;
+  }
+
+  reenter(passage) {
+    const st = this.st; st.screen = [];
+    this.render_passage(passage, st.screen); this.post_process();
+  }
+
+  scores(vals) {
+    const names = this.names();
+    const sc = {}; names.forEach((n, i) => { sc[n] = vals[i]; });
+    const top = Math.max(...vals);
+    const tied = names.filter((n) => sc[n] === top);
+    const st = this.st;
+    if (tied.length === 1) {
+      st.globals.winnerName = tied[0]; st.winner_set = true;
+      if ('VarEndingsPassage' in this.d.passages) this.enter('VarEndingsPassage');
+      return { winner: tied[0] };
+    }
+    st.tie = { scores: sc, tied };
+    return { tie: tied };
+  }
+
+  tiebreak(kind, arg) {
+    const st = this.st, t = st.tie, sc = t.scores;
+    if (kind === 'mw') {
+      const mw = arg;   // list of names
+      if (!mw.length) st.globals.winnerName = 'The family';
+      else if (mw.length === 1) st.globals.winnerName = mw[0];
+      else { t.tied = mw; return { stillTied: mw }; }
+    } else if (kind === 'extra') {
+      const ex = arg;   // list of ints, in t.tied order
+      t.tied.forEach((n, i) => { if (i < ex.length) sc[n] += ex[i]; });
+      const top = Math.max(...t.tied.map((n) => sc[n]));
+      const w = t.tied.filter((n) => sc[n] === top);
+      st.globals.winnerName = w.length === 1 ? w[0] : 'The family';
+    }
+    st.winner_set = true;
+    this.enter('VarEndingsPassage');
+    return { winner: st.globals.winnerName };
+  }
+}
+
+// ------------------------------------------------------------ state
+function newState(scen, data, names, genders, town) {
+  const [cls, start] = SCEN[scen];
+  const g = { playerCount: names.length, townName: town, winnerName: '' };
+  [...'ABCDE'].forEach((c, i) => { g['name' + c] = i < names.length ? names[i] : ''; });
+  g.genders = names.map((n, i) => genders[i] || '');
+  const st = { cls, vars: nobj(data.defaults || {}), globals: g, popup: {}, passage: null, screen: [], lang: 'ru' };
+  const e = new Engine(st, data); e.enter(start);
+  return e;
+}
+
+function reviver(k, v) {
+  if (v && typeof v === 'object' && !Array.isArray(v) && Object.keys(v).length === 1 && Array.isArray(v.$L)) return hl(v.$L);
+  return v;
+}
+function serialize(st) { return JSON.stringify(st); }
+function deserialize(s) {
+  const st = JSON.parse(s, reviver);
+  st.vars = nobj(st.vars); if (st.ui) st.ui = nobj(st.ui);
+  if (st.history) st.history = st.history.map((h) => (typeof h === 'string' ? h : JSON.stringify(h)));
+  return st;
+}
+function snapshot(st) { const { history, ...rest } = st; return JSON.stringify(rest); }
+function restore(snap, history) { const st = deserialize(snap); st.history = history; return st; }
+
+const MFW = { HL, Engine, SCEN, CLS2SCEN, decodeData, setTranslation, setEOR, setRNG, grammar, tidy, to_str, truthy,
+  newState, serialize, deserialize, snapshot, restore, tr: (t) => tr(t) };
+if (typeof module !== 'undefined') module.exports = MFW;
+if (typeof window !== 'undefined') window.MFW = MFW;
+
+})();
+</script>
+<script>
+'use strict';
+const SALT = 'izppMF14IXG3rRc3iB16/w==', ITER = 150000, VERSION = '20261029-1744';
+const SCEN_INFO = {
+  disease: { name: 'The Cost of Disease', ru: 'Цена болезни', sub: 'Жёлтая лихорадка, охотники и волки' },
+  fear: { name: 'Fear of the Unknown', ru: 'Страх неизвестности', sub: 'Страх и политика, ведьмы и толпа' },
+  war: { name: 'A Time of War', ru: 'Время войны', sub: 'Война, голод и машина времени' },
+};
+const ICONS = { Creepy: 'Жуть', StorybookToken: 'жетон Книги историй', Storybook: 'Книга историй', storybook: 'Книга историй',
+  HeartToken: 'жетон Сердца', Insanity: 'Безумие', AngryMob: 'Разъярённая толпа', WeaponToken: 'жетон Оружия',
+  WoodenFigureToken: 'деревянная фигурка', ShieldToken: 'жетон Щита', SickleToken: 'жетон Серпа', Scenario: 'символ сценария',
+  WitchHexToken: 'жетон Порчи', ParadoxToken: 'жетон Парадокса', HuntTokenFRONT: 'жетон Охоты', HuntTokenBACKRED: 'жетон Охоты (красная сторона)',
+  Bodies: 'Тела', CollaborativeToken: 'жетон Сотрудничества', MarketToken: 'жетон Рынка', Bank1: 'Банк', Library1: 'Библиотека',
+  Hospital1: 'Больница', StartPlayerToken: 'жетон первого игрока', Gears: 'Механизмы', Animal: 'Животные', Chemical: 'Химикаты',
+  RomaniToken: 'жетон Табора', ColoredMoneyToken: 'цветной жетон денег', RehabilitationToken: 'жетон Реабилитации', CrownToken: 'жетон Короны',
+  ScenarioBox3D_Disease: 'коробка «The Cost of Disease»', ScenarioBox3D_Fear: 'коробка «Fear of the Unknown»', ScenarioBox3D_War: 'коробка «A Time of War»' };
+
+// ---------------------------------------------------------------- storage
+const LS = {
+  get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+  set(k, v) { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } },
+  del(k) { try { localStorage.removeItem(k); } catch (e) {} },
+};
+const SAVE = 'mfw.save', PASS = 'mfw.pass', SETUP = 'mfw.setup';
+
+// ---------------------------------------------------------------- data
+const b64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+let KEY = null; const DATA = {}; let TRLOADED = false;
+async function deriveKey(pass) {
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pass.trim().toLowerCase()), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey({ name: 'PBKDF2', salt: b64(SALT), iterations: ITER, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+}
+async function inflate(buf) {
+  const ds = new DecompressionStream('deflate');
+  const stream = new Blob([buf]).stream().pipeThrough(ds);
+  return await new Response(stream).text();
+}
+async function loadBlob(name, key) {
+  const r = await fetch('data/' + name + '.bin?v=' + VERSION);
+  if (!r.ok) throw new Error('не удалось загрузить ' + name);
+  const all = new Uint8Array(await r.arrayBuffer());
+  const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: all.slice(0, 12) }, key || KEY, all.slice(12));
+  return JSON.parse(await inflate(plain));
+}
+async function unlock(pass) {
+  const key = await deriveKey(pass);
+  const tr = await loadBlob('tr', key);       // a wrong password fails here
+  KEY = key; MFW.setTranslation({ TR: tr.TR, TRC: tr.TRC }); MFW.setEOR(tr.EOR); TRLOADED = true;
+}
+async function scenData(scen) {
+  if (!DATA[scen]) DATA[scen] = MFW.decodeData(await loadBlob(scen));
+  return DATA[scen];
+}
+
+// ---------------------------------------------------------------- game state
+let E = null;          // MFW.Engine
+let SCEN = null;
+let revealed = -1;     // history length at which the secret screen was opened
+let flash = '';
+function save() {
+  if (!E) return;
+  const st = E.st;
+  if (!LS.set(SAVE, MFW.serialize(st))) {
+    st.history = st.history.slice(-10);
+    if (!LS.set(SAVE, MFW.serialize(st))) flash = 'Не получилось сохранить партию в памяти телефона.';
+  }
+}
+function act(fn) {
+  const st = E.st, hist = st.history || [];
+  const snap = MFW.snapshot(st);
+  try {
+    const r = fn();
+    E.st.history = hist.concat([snap]).slice(-40);
+    save(); render(); window.scrollTo(0, 0);
+    return r;
+  } catch (ex) {
+    // put the screen back exactly as it was
+    E = new MFW.Engine(MFW.restore(snap, hist), DATA[SCEN]);
+    flash = 'Ошибка движка: ' + ex.message + '. Экран не изменился, можно нажать «Назад» или выбрать другое.';
+    console.error(ex); render();
+  }
+}
+function back() {
+  const h = E.st.history || [];
+  if (!h.length) return;
+  const prev = h[h.length - 1];
+  E = new MFW.Engine(MFW.restore(prev, h.slice(0, -1)), DATA[SCEN]);
+  revealed = -1; save(); render(); window.scrollTo(0, 0);
+}
+
+// ---------------------------------------------------------------- helpers
+const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+function rich(s) {
+  let h = esc(s);
+  h = h.replace(/\*\*([\s\S]*?)\*\*/g, '<b>$1</b>').replace(/\*\*/g, '');
+  h = h.replace(/\[(\d{1,2})\]/g, (a, n) => '<button class="ilink" data-b="' + n + '" aria-label="Кнопка ' + n + '">' + n + '</button>');
+  h = h.replace(/\[([A-Za-z][A-Za-z0-9_]*)\]/g, (a, n) => '<span class="icon">' + esc(ICONS[n] || n) + '</span>');
+  return h.split(/\n{2,}/).map((p) => p.trim()).filter(Boolean).map((p) => '<p>' + p.replace(/\n/g, '<br>') + '</p>').join('');
+}
+const g = () => E.st.globals;
+const fix = (t) => MFW.grammar(MFW.tidy(t), E.names(), g().genders || []);
+const ORD = { First: 'первого', Second: 'второго', Third: 'третьего' };
+const YRS = { Early: 'Ранние', Middle: 'Средние', Late: 'Поздние' };
+const NEXT = { Early: 'Средних', Middle: 'Поздних' };
+function eorRu(t) {
+  const m = /The (Early|Middle|Late) Years of the (First|Second|Third) Generation has ended\./.exec(t || '');
+  if (!m) return t || '';
+  let s = YRS[m[1]] + ' годы ' + ORD[m[2]] + ' поколения закончились. ';
+  s += m[1] === 'Late' ? 'Выполните все действия конца раунда, затем продолжайте.' :
+    'Выполните все действия конца раунда. Затем выполните все действия начала раунда для ' + NEXT[m[1]] + ' лет и продолжайте.';
+  return s;
+}
+function el(html) { const d = document.createElement('div'); d.innerHTML = html; return d; }
+
+// ---------------------------------------------------------------- views
+const app = document.getElementById('app');
+const secretEl = document.getElementById('secret');
+
+function viewLock(err) {
+  secretEl.hidden = true;
+  app.innerHTML = `
+  <div class="cover stack">
+    <div class="eyebrow">Книга историй · офлайн</div>
+    <h1>My Father's Work</h1>
+    <p class="muted">Тексты сценариев зашифрованы. Введи пароль один раз, телефон его запомнит.</p>
+    <form id="f" class="stack">
+      <label class="field" for="pw">Пароль<input id="pw" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off"></label>
+      ${err ? '<div class="err">' + esc(err) + '</div>' : ''}
+      <button class="btn primary" style="text-align:center">Открыть</button>
+    </form>
+    <p class="status" id="sw"></p>
+  </div>`;
+  swStatus();
+  document.getElementById('f').onsubmit = async (e) => {
+    e.preventDefault();
+    const pw = document.getElementById('pw').value;
+    try { await unlock(pw); LS.set(PASS, pw); boot(); }
+    catch (ex) { viewLock(ex.name === 'OperationError' ? 'Пароль не подошёл.' : 'Не получилось открыть данные: ' + ex.message); }
+  };
+}
+
+function viewHome() {
+  secretEl.hidden = true;
+  const saved = LS.get(SAVE);
+  let info = '';
+  if (saved) {
+    try {
+      const st = JSON.parse(saved);
+      const sc = SCEN_INFO[MFW.CLS2SCEN[st.cls]];
+      const names = ['A', 'B', 'C', 'D', 'E'].map((c) => st.globals['name' + c]).filter(Boolean);
+      info = `<div class="stack"><button class="btn primary" id="cont"><b>Продолжить партию</b><br><span style="opacity:.85">${esc(sc.name)} · ${esc(names.join(', '))} · ${esc(st.globals.townName)}</span></button></div>`;
+    } catch (e) { info = ''; }
+  }
+  app.innerHTML = `
+  <div class="stack" style="gap:18px">
+    <div class="cover stack" style="gap:6px"><div class="eyebrow">Книга историй · офлайн</div><h1>My Father's Work</h1></div>
+    ${info}
+    <div class="stack"><h2>${saved ? 'Или новая партия' : 'Новая партия'}</h2>
+      <p class="hint">${saved ? 'Новая партия заменит сохранённую.' : 'Партия сохраняется в телефоне после каждого нажатия.'}</p>
+      <button class="btn" id="new">Настроить новую партию</button>
+    </div>
+    <p class="status" id="sw"></p>
+  </div>`;
+  swStatus();
+  const c = document.getElementById('cont'); if (c) c.onclick = resume;
+  document.getElementById('new').onclick = () => viewSetup();
+}
+
+function viewSetup() {
+  let s; try { s = JSON.parse(LS.get(SETUP)); } catch (e) { s = null; }
+  s = s || { scen: 'fear', town: 'Вороново', players: [{ n: 'Паша', g: 'm' }, { n: '', g: 'f' }, { n: '', g: 'm' }] };
+  const draw = () => {
+    app.innerHTML = `
+    <div class="bar"><button class="chip" id="home">← Назад</button><div class="title">Новая партия</div></div>
+    <div class="stack" style="gap:20px">
+      <div class="stack"><h2>Сценарий</h2><div class="scen">${Object.entries(SCEN_INFO).map(([k, v]) =>
+        `<button data-s="${k}" aria-pressed="${s.scen === k}"><b>${esc(v.name)}</b><span>${esc(v.ru)} · ${esc(v.sub)}</span></button>`).join('')}</div></div>
+      <div class="stack"><h2>Игроки</h2><p class="hint">Порядок важен: это места A, B, C… как в приложении. Пол нужен, чтобы текст говорил «Аня вернулась».</p>
+        ${s.players.map((p, i) => `<div class="player"><div class="seat">${'ABCDE'[i]}</div>
+          <input type="text" id="pn${i}" data-i="${i}" value="${esc(p.n)}" placeholder="Имя" autocapitalize="words" aria-label="Имя игрока ${'ABCDE'[i]}">
+          <div class="seg" role="group" aria-label="Пол"><button data-g="m" data-i="${i}" aria-pressed="${p.g === 'm'}">м</button><button data-g="f" data-i="${i}" aria-pressed="${p.g === 'f'}">ж</button></div>
+          <button class="x" data-del="${i}" aria-label="Убрать игрока" ${s.players.length <= 2 ? 'disabled' : ''}>✕</button></div>`).join('')}
+        ${s.players.length < 5 ? '<button class="btn" id="add" style="text-align:center">+ игрок</button>' : ''}
+      </div>
+      <label class="field" for="town">Название города<input type="text" id="town" value="${esc(s.town)}"></label>
+      <div class="err" id="err"></div>
+      <button class="btn primary" id="go" style="text-align:center">Начать</button>
+    </div>`;
+    const keep = () => { s.players.forEach((p, i) => { p.n = document.getElementById('pn' + i).value.trim(); }); s.town = document.getElementById('town').value.trim(); };
+    document.getElementById('home').onclick = () => viewHome();
+    app.querySelectorAll('[data-s]').forEach((b) => b.onclick = () => { keep(); s.scen = b.dataset.s; draw(); });
+    app.querySelectorAll('[data-g]').forEach((b) => b.onclick = () => { keep(); s.players[+b.dataset.i].g = b.dataset.g; draw(); });
+    app.querySelectorAll('[data-del]').forEach((b) => b.onclick = () => { keep(); s.players.splice(+b.dataset.del, 1); draw(); });
+    const add = document.getElementById('add'); if (add) add.onclick = () => { keep(); s.players.push({ n: '', g: 'm' }); draw(); };
+    document.getElementById('go').onclick = async () => {
+      keep();
+      const names = s.players.map((p) => p.n);
+      const err = document.getElementById('err');
+      if (names.some((n) => !n)) { err.textContent = 'Впиши имена всем игрокам.'; return; }
+      if (new Set(names).size !== names.length) { err.textContent = 'Имена должны различаться.'; return; }
+      LS.set(SETUP, JSON.stringify(s));
+      err.textContent = 'Открываю сценарий…';
+      try {
+        const d = await scenData(s.scen);
+        SCEN = s.scen;
+        E = MFW.newState(s.scen, d, names, s.players.map((p) => p.g), s.town || 'Вороново');
+        E.st.history = []; revealed = -1; save(); render(); window.scrollTo(0, 0);
+      } catch (ex) { err.textContent = 'Не получилось начать: ' + ex.message; console.error(ex); }
+    };
+  };
+  draw();
+}
+
+async function resume() {
+  try {
+    const st = MFW.deserialize(LS.get(SAVE));
+    SCEN = MFW.CLS2SCEN[st.cls];
+    app.innerHTML = '<p class="muted">Открываю сценарий…</p>';
+    E = new MFW.Engine(st, await scenData(SCEN));
+    revealed = -1; render();
+  } catch (ex) { flash = ''; app.innerHTML = '<p class="err">Сохранение не открылось: ' + esc(ex.message) + '</p>'; console.error(ex); }
+}
+
+// The game screen.
+function render() {
+  const st = E.st;
+  const { lines, blines, bt } = E.screenLines();
+  const body = fix(lines.join('\n')).split('\n');
+  // body lines again, grouped into blocks
+  let html = '', para = [], pname = '';
+  const flushP = () => { if (para.length) { html += rich(para.join('\n')); para = []; } };
+  let needInput = null, scoring = false, theEnd = false;
+  const textLines = [];
+  for (const ln of body) {
+    let m;
+    if ((m = /^=== (.*) ===$/.exec(ln)) && !pname) { pname = m[1]; continue; }
+    if ((m = /^\[(HUB PANEL|SETUP PANEL|SETUP POPUP)\] ([\s\S]*)$/.exec(ln))) {
+      flushP();
+      const t = { 'HUB PANEL': 'HUB', 'SETUP PANEL': 'Подготовка', 'SETUP POPUP': 'Подготовка' }[m[1]];
+      html += `<div class="panel"><div class="ph">${t}</div>${rich(m[2])}</div>`; continue;
+    }
+    if ((m = /^\[POPUP\] ([\s\S]*?): ([\s\S]*)$/.exec(ln))) { flushP(); html += `<div class="panel"><div class="ph">${esc(m[1])}</div>${rich(m[2])}</div>`; continue; }
+    if ((m = /^\[POPUP ([^\]]*)\] ([\s\S]*)$/.exec(ln))) { flushP(); html += `<div class="panel"><div class="ph">${esc(m[1])}</div>${rich(m[2])}</div>`; continue; }
+    if ((m = /^\[INPUT REQUIRED\] ([\s\S]*?)  \(type: (\w+)\) -> use: input VALUE$/.exec(ln))) { flushP(); needInput = { prompt: m[1], type: m[2] }; continue; }
+    if (/^\*\*\* SPECIAL EVENT \*\*\*$/.test(ln)) { flushP(); html += '<div class="banner">Особое событие</div>'; continue; }
+    if (/^\*\*\* THE END/.test(ln)) { theEnd = true; continue; }
+    if (/^Final scoring:/.test(ln)) { scoring = true; continue; }
+    if ((m = /^\[END OF GENERATION popup\] ([\s\S]*)$/.exec(ln))) { flushP(); html += `<div class="panel"><div class="ph">Конец поколения</div>${rich(m[1])}</div>`; continue; }
+    if (/^\((app call|stopped at|no code|unknown passage|missing action)/.test(ln)) { flushP(); html += `<div class="note">${esc(ln)}</div>`; continue; }
+    para.push(ln); textLines.push(ln);
+  }
+  flushP();
+  const plain = body.join('\n');
+  const hist = (st.history || []).length;
+
+  // buttons
+  let choices = '';
+  const labels = [];
+  bt.forEach(([kind, i], j0) => {
+    const it = st.screen[i], j = j0 + 1;
+    let lbl = '', pre = '', primary = bt.length === 1;
+    if (kind === 'link' || kind === 'enchant') lbl = fix(String(it[1])).replace(/\*\*/g, '');
+    else if (kind === 'bid') {
+      pre = `<div class="panel"><div class="ph">${MFW.truthy(it[2]) ? 'Голосование' : 'Торг'}</div>Каждый игрок выбирает тайно, затем все раскрывают одновременно на «3‑2‑1».</div>`;
+      lbl = 'Все раскрыли, дальше';
+    } else if (kind === 'progress') {
+      const eor = (MFW_EOR()[it[1]]) || '';
+      pre = `<div class="panel"><div class="ph">Конец раунда</div>${rich(eorRu(eor))}</div>`;
+      lbl = 'Сделали, дальше';
+    } else if (kind === 'endgame') lbl = 'К финальному подсчёту';
+    else if (kind === 'setupcont') lbl = 'Готово, дальше';
+    else if (kind === 'special') lbl = 'Подтвердить';
+    labels.push(lbl);
+    choices += pre + `<button class="btn${primary ? ' primary' : ''}" data-b="${j}"><span class="num">${j}</span>${esc(lbl)}</button>`;
+  });
+
+  let extra = '';
+  if (needInput) {
+    extra = `<form id="inp" class="stack"><label class="field" for="iv">${rich(needInput.prompt).replace(/<\/?p>/g, '')}
+      <input id="iv" ${needInput.type === 'number' ? 'inputmode="numeric" pattern="[0-9]*"' : 'type="text" autocapitalize="off" autocorrect="off"'} autocomplete="off"></label>
+      <button class="btn primary" style="text-align:center">Ввести</button></form>`;
+  }
+  if (scoring && st.tie) extra = tieForm();
+  else if (scoring) extra = scoreForm();
+  if (theEnd) extra += `<div class="panel"><div class="ph">Конец игры</div>Это была последняя страница. Победитель: <b>${esc(g().winnerName === 'The family' ? 'вся семья' : g().winnerName)}</b>.</div>
+    <button class="btn" id="tohome" style="text-align:center">На главный экран</button>`;
+
+  app.innerHTML = `
+  <div class="bar">
+    <button class="chip" id="home" aria-label="Главный экран">☰</button>
+    <div class="title">${esc(SCEN_INFO[SCEN].name)}</div>
+    <button class="chip" id="back" ${hist ? '' : 'disabled'}>↶ Назад</button>
+  </div>
+  ${flash ? '<p class="err">' + esc(flash) + '</p>' : ''}
+  <div class="story"><div class="pname">${esc(pname)}</div>${html || '<p class="muted">…</p>'}</div>
+  <div class="choices">${choices}${extra}</div>`;
+  flash = '';
+
+  document.getElementById('home').onclick = () => { save(); viewHome(); };
+  document.getElementById('back').onclick = back;
+  const tohome = document.getElementById('tohome'); if (tohome) tohome.onclick = () => viewHome();
+  app.querySelectorAll('[data-b]').forEach((b) => b.onclick = () => { const k = +b.dataset.b; if (k >= 1 && k <= bt.length) act(() => E.choose(k)); });
+  const inp = document.getElementById('inp');
+  if (inp) inp.onsubmit = (e) => {
+    e.preventDefault();
+    let v = document.getElementById('iv').value.trim();
+    if (!v) return;
+    if (needInput.type === 'number' && !/^\d+$/.test(v)) { flash = 'Нужно целое число, 0 или больше.'; render(); return; }
+    if (needInput.type !== 'number') v = v.toLowerCase() === v ? v : v;   // passwords are typed as on the envelope
+    act(() => E.input(v));
+  };
+  wireScoring();
+
+  // secret screens: cover until the right player holds the phone
+  const sm = /Осторожно[^\n]*?(Книг|устройств)[^\n]*/.exec(plain);
+  if (sm && revealed !== hist) {
+    secretEl.innerHTML = `<div class="card"><div class="lock">Тайный экран</div><p>${rich(sm[0]).replace(/<\/?p>/g, '')}</p>
+      <p style="font-size:1rem;opacity:.75">Остальные не смотрят. Нажми, когда телефон у нужного игрока.</p>
+      <button class="btn" id="reveal">Я готов(а), показать</button></div>`;
+    secretEl.hidden = false;
+    document.getElementById('reveal').onclick = () => { revealed = hist; secretEl.hidden = true; };
+  } else secretEl.hidden = true;
+}
+function MFW_EOR() { return window.__EOR || {}; }
+
+function scoreForm() {
+  return `<form id="score" class="stack"><h2>Финальный подсчёт</h2><p class="hint">Впиши ПО каждого игрока.</p>
+    ${E.names().map((n, i) => `<label class="field" for="sc${i}">${esc(n)}<input id="sc${i}" inputmode="numeric" pattern="[0-9]*" autocomplete="off"></label>`).join('')}
+    <button class="btn primary" style="text-align:center">Узнать финал</button></form>`;
+}
+function tieForm() {
+  const t = E.st.tie;
+  if (!t.stage || t.stage === 'mw') {
+    return `<form id="tmw" class="stack"><h2>Ничья: ${esc(t.tied.join(', '))}</h2>
+      <p class="hint">Тай-брейк 1: кто из них завершил Шедевр (Masterwork)? Отметь всех, у кого он есть, или никого.</p>
+      ${t.tied.map((n, i) => `<label class="row" for="mw${i}"><input type="checkbox" id="mw${i}" data-n="${esc(n)}"> ${esc(n)}</label>`).join('')}
+      <button class="btn primary" style="text-align:center">Дальше</button></form>`;
+  }
+  return `<form id="tex" class="stack"><h2>Всё ещё ничья: ${esc(t.tied.join(', '))}</h2>
+    <p class="hint">Тай-брейк 2 по правилам: впиши дополнительные очки каждого.</p>
+    ${t.tied.map((n, i) => `<label class="field" for="ex${i}">${esc(n)}<input id="ex${i}" inputmode="numeric" pattern="[0-9]*" autocomplete="off"></label>`).join('')}
+    <button class="btn primary" style="text-align:center">Узнать финал</button></form>`;
+}
+function wireScoring() {
+  const f = document.getElementById('score');
+  if (f) f.onsubmit = (e) => {
+    e.preventDefault();
+    const vals = E.names().map((n, i) => document.getElementById('sc' + i).value.trim());
+    if (vals.some((v) => !/^\d+$/.test(v))) { flash = 'Впиши очки всем игрокам числами.'; render(); return; }
+    act(() => E.scores(vals.map(Number)));
+  };
+  const m = document.getElementById('tmw');
+  if (m) m.onsubmit = (e) => {
+    e.preventDefault();
+    const mw = [...m.querySelectorAll('input[type=checkbox]')].filter((c) => c.checked).map((c) => c.dataset.n);
+    act(() => { const r = E.tiebreak('mw', mw); if (r.stillTied) E.st.tie.stage = 'extra'; });
+  };
+  const x = document.getElementById('tex');
+  if (x) x.onsubmit = (e) => {
+    e.preventDefault();
+    const vals = E.st.tie.tied.map((n, i) => document.getElementById('ex' + i).value.trim() || '0');
+    if (vals.some((v) => !/^\d+$/.test(v))) { flash = 'Нужны целые числа.'; render(); return; }
+    act(() => E.tiebreak('extra', vals.map(Number)));
+  };
+}
+
+// ---------------------------------------------------------------- offline
+function swStatus(msg) {
+  const s = document.getElementById('sw'); if (!s) return;
+  if (msg) { s.innerHTML = msg; return; }
+  if (!('serviceWorker' in navigator)) { s.textContent = 'Офлайн-режим недоступен в этом браузере.'; return; }
+  navigator.serviceWorker.getRegistration().then((r) => {
+    if (r && r.active && LS.get('mfw.cached') === VERSION) s.innerHTML = '<span class="ok">● Готово к работе без интернета</span> · версия ' + VERSION;
+    else s.textContent = 'Сохраняю игру в телефон для работы без интернета…';
+  });
+}
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js').catch((e) => swStatus('Офлайн-режим не включился: ' + esc(e.message)));
+  navigator.serviceWorker.addEventListener('message', (e) => {
+    if (e.data && e.data.cached) { LS.set('mfw.cached', e.data.cached); swStatus(); }
+  });
+  navigator.serviceWorker.ready.then((r) => { if (r.active) r.active.postMessage('status?'); });
+}
+
+// ---------------------------------------------------------------- boot
+async function boot() {
+  if (!TRLOADED) {
+    const pw = LS.get(PASS);
+    if (!pw) return viewLock();
+    try { await unlock(pw); } catch (e) { return viewLock(e.name === 'OperationError' ? 'Пароль не подошёл.' : 'Не получилось открыть данные: ' + e.message); }
+  }
+  viewHome();
+}
+const _setEOR = MFW.setEOR; MFW.setEOR = (e) => { window.__EOR = e; _setEOR(e); };
+boot();
+</script>
+</body>
+</html>
