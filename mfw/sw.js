@@ -1,5 +1,5 @@
 // Offline cache: everything the game needs is stored on install, then served from the cache.
-const VERSION = '20261029-1744';
+const VERSION = '20261030-0848';
 const CACHE = 'mfw-' + VERSION;
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-180.png', 'icon-512.png',
   'data/tr.bin', 'data/fear.bin', 'data/war.bin', 'data/disease.bin'];

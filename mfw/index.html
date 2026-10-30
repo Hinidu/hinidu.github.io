@@ -44,6 +44,10 @@ button { cursor: pointer; }
 .btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
 .btn .num { display: inline-block; min-width: 1.7em; font-weight: 700; color: var(--accent); }
 .btn.primary .num { color: inherit; }
+.btn.hascond { display: flex; gap: 4px; align-items: baseline; }
+.btn .bt { display: grid; gap: 3px; min-width: 0; }
+.btn .cond { font-weight: 600; }
+.btn .sub { font-size: .85rem; opacity: .75; }
 .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 .stack { display: grid; gap: 10px; }
 .bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); display: flex; gap: 8px; align-items: center; padding-block: 8px; border-bottom: 1px solid var(--line); margin-bottom: 14px; }
@@ -1032,7 +1036,7 @@ if (typeof window !== 'undefined') window.MFW = MFW;
 </script>
 <script>
 'use strict';
-const SALT = 'izppMF14IXG3rRc3iB16/w==', ITER = 150000, VERSION = '20261029-1744';
+const SALT = 'j+n8LLH9QHRYIxn9CQtLlQ==', ITER = 150000, VERSION = '20261030-0848';
 const SCEN_INFO = {
   disease: { name: 'The Cost of Disease', ru: 'Цена болезни', sub: 'Жёлтая лихорадка, охотники и волки' },
   fear: { name: 'Fear of the Unknown', ru: 'Страх неизвестности', sub: 'Страх и политика, ведьмы и толпа' },
@@ -1126,8 +1130,84 @@ function rich(s) {
   let h = esc(s);
   h = h.replace(/\*\*([\s\S]*?)\*\*/g, '<b>$1</b>').replace(/\*\*/g, '');
   h = h.replace(/\[(\d{1,2})\]/g, (a, n) => '<button class="ilink" data-b="' + n + '" aria-label="Кнопка ' + n + '">' + n + '</button>');
-  h = h.replace(/\[([A-Za-z][A-Za-z0-9_]*)\]/g, (a, n) => '<span class="icon">' + esc(ICONS[n] || n) + '</span>');
+  h = h.replace(/\[([A-Za-z][A-Za-z0-9_]*)\]/g, (a, n) => '<span class="icon">' + esc(iconText(n)) + '</span>');
   return h.split(/\n{2,}/).map((p) => p.trim()).filter(Boolean).map((p) => '<p>' + p.replace(/\n/g, '<br>') + '</p>').join('');
+}
+// English names of icons, so they match the components in the box
+const ICON_EN = { Creepy: 'Creepy', StorybookToken: 'Storybook token', HeartToken: 'Heart token', Insanity: 'Insanity', AngryMob: 'Angry Mob',
+  WeaponToken: 'Weapon token', WoodenFigureToken: 'Wooden Figure token', ShieldToken: 'Shield token', SickleToken: 'Sickle token',
+  WitchHexToken: 'Witch Hex token', ParadoxToken: 'Paradox token', HuntTokenFRONT: 'Hunt token', HuntTokenBACKRED: 'Hunt token, red side',
+  Bodies: 'Bodies', CollaborativeToken: 'Collaborative token', MarketToken: 'Market token', Bank1: 'Bank', Library1: 'Library',
+  Hospital1: 'Hospital', StartPlayerToken: 'Start Player token', Gears: 'Gears', Animal: 'Animals', Chemical: 'Chemicals',
+  RomaniToken: 'Romani token', ColoredMoneyToken: 'Colored Money token', RehabilitationToken: 'Rehabilitation token', CrownToken: 'Crown token' };
+let ICON_SEEN = new Set();   // English for each icon only on its first use per screen
+function iconText(n) {
+  const ru = ICONS[n] || n, en = ICON_EN[n];
+  if (!en || en === ru || ICON_SEEN.has(n)) return ru;
+  ICON_SEEN.add(n); return ru + ' (' + en + ')';
+}
+// Game terms: the first mention on a screen gets the English original in brackets.
+const L = '\\p{L}*';
+const TERMS = [
+  ['Деревенск' + L + ' хроник' + L, 'Village Chronicle'], ['жетон' + L + ' Книги историй', 'Storybook token'],
+  ['[Фф]инальн' + L + ' подсч[её]т' + L, 'Final Scoring'], ['ПО', 'VP'],
+  ['[Пп]оведени' + L + ' эксперимент' + L, 'Perform Experiment'], ['[Пп]ровести эксперимент', 'Perform Experiment'],
+  ['Эксперимент' + L, 'Experiment'], ['Поколени' + L, 'Generation'],
+  ['Биологи' + L, 'Biology'], ['Хими(?:я|и|ю|ей)', 'Chemistry'], ['Инженери' + L, 'Engineering'], ['Оккультизм' + L, 'Occult'],
+  ['Гигантск' + L + ' Шедевр' + L, 'Giant Masterwork'], ['Шедевр' + L, 'Masterwork'],
+  ['[Уу]глуб' + L + ' одержимост' + L, 'Deepen Obsession'], ['Одержимост' + L, 'Obsession'],
+  ['Влечени' + L, 'Compulsion'], ['Расстройств' + L, 'Maladjustment'],
+  ['Показн' + L + ' улучшени' + L + ' поместь' + L, 'Vanity Estate Upgrade'], ['[Уу]лучшени' + L + ' поместь' + L, 'Estate Upgrade'], ['Поместь' + L, 'Estate'],
+  ['[Кк]убик' + L + ' знани' + L, 'Knowledge cube'], ['Знани' + L, 'Knowledge'], ['Ингредиент' + L, 'Ingredient'], ['Ресурс' + L, 'Resources'],
+  ['Химикат' + L, 'Chemicals'], ['Животн' + L, 'Animals'], ['Механизм' + L, 'Gears'],
+  ['Слуг' + L, 'Servant'], ['Супруг' + L, 'Spouse'], ['Смотрител' + L + ' тюрьм' + L, 'Warden'], ['Смотрител' + L, 'Caretaker'],
+  ['Ратуш' + L, 'Town Hall'], ['Больниц' + L, 'Hospital'], ['Лечебниц' + L, 'Asylum'], ['Казарм' + L, 'Barracks'], ['Банк' + L, 'Bank'],
+  ['Рын(?:ок|ка|ке|ку|ком)', 'Market'], ['Библиотек' + L, 'Library'], ['Университет' + L, 'University'], ['Церк(?:овь|ви|овью)', 'Church'],
+  ['Поко(?:и|ев|ях|ям|ями)', 'Quarters'], ['Локаци' + L, 'Location'],
+  ['[Рр]азъярённ' + L + ' толп' + L, 'Angry Mob'], ['[Мм]аркер' + L + ' [Пп]одозрени' + L, 'Suspicion Marker'], ['Подозрени' + L, 'Suspicion'],
+  ['трек' + L + ' Жути', 'Creepy track'], ['Жут(?:ь|и|ью)', 'Creepy'], ['Безуми' + L, 'Insanity'],
+  ['трек' + L + ' [Дд]невник' + L, 'Journal Track'], ['[Зз]апис' + L + ' в [Дд]невник' + L, 'Journal Entry'], ['Дневник' + L, 'Journal'],
+  ['Письм' + L, 'Letter'], ['ЗА', 'YAY'], ['ПРОТИВ', 'NAY'], ['жетон' + L + ' голосования', 'Voting token'],
+  ['[Дд]ействи' + L + ' конца раунда', 'End of Round actions'], ['[Дд]ействи' + L + ' начала раунда', 'Start of Round actions'],
+  ['[Жж]ёлт' + L + ' лихорадк' + L, 'Yellow Fever'], ['Панаце' + L, 'Panacea'], ['Бессмерти' + L, 'Immortality'],
+  ['Орден' + L + ' святого Губерта', 'Order of St. Hubertus'], ['Братств' + L + ' охотников', 'Fraternity of Hunters'], ['Волк' + L, 'Wolves'],
+  ['Создани' + L, 'The Creature'], ['Двор(?:ец|ца|це|цу|цом) хлама', 'Junk Palace'], ['Аванпост' + L, 'Outpost'],
+  ['Передов' + L + ' вооружени' + L, 'Advanced Weaponry'], ['Машин' + L + ' времени', 'Time Machine'], ['Парадокс' + L, 'Paradox'],
+  ['Монархист' + L, 'Monarchists'], ['Сепаратист' + L, 'Separatists'], ['Репутаци' + L, 'Reputation'],
+].map(([re, en]) => [new RegExp('(?<![\\p{L}\\[])(' + re + ')(?![\\p{L}\\]])(?!\\s*\\()', 'u'), en]);
+function annotate(t, seen) {
+  // only outside [..] markers and existing (...) brackets
+  return t.split(/(\[[^\]\n]*\]|\([^)\n]*\))/).map((part, k) => {
+    if (k % 2) return part;
+    for (const [re, en] of TERMS) {
+      if (seen.has(en)) continue;
+      const m = re.exec(part);
+      if (m) { seen.add(en); part = part.slice(0, m.index + m[1].length) + ' (' + en + ')' + part.slice(m.index + m[1].length); }
+    }
+    return part;
+  }).join('');
+}
+// The condition written before an in-text button ("Каждый раз, когда…, [2] нажмите здесь").
+function conditions(blocks, labels) {
+  const out = {};
+  for (const b of blocks) {
+    const re = /\[(\d{1,2})\]/g; let m, from = 0, prev = 0;
+    while ((m = re.exec(b))) {
+      let seg = b.slice(from, m.index).replace(/^\[(HUB PANEL|SETUP PANEL|SETUP POPUP|POPUP[^\]]*)\]\s*/, '');
+      const pl = prev ? labels[prev - 1] : '';
+      if (pl && seg.trimStart().startsWith(pl)) seg = seg.trimStart().slice(pl.length);
+      seg = seg.split(/\n\s*\n/).pop();
+      let ls = seg.split('\n').map((x) => x.trim()).filter((x) => x && !/^[\W\d]*нажмите здесь/i.test(x));
+      let c = ls.slice(-2).join(' · ');
+      c = c.replace(/\*\*/g, '').replace(/\[(StorybookToken|Storybook|storybook)\]\s*/g, '').replace(/\[([A-Za-z][A-Za-z0-9_]*)\]/g, (a, n) => ICONS[n] || n)
+        .replace(/^[\s,.;:—–-]+|[\s,;:—–(-]+$/g, '');
+      if (c.length > 200) c = '…' + c.slice(-200).replace(/^\S*\s/, '');
+      const n = +m[1];
+      if ((c.match(/\p{L}/gu) || []).length >= 8 && !/(^|\s)(или|ИЛИ)$/.test(c) && !/^ВЫБЕРИТЕ\W*$/i.test(c)) out[n] = c;
+      from = m.index + m[0].length; prev = n;
+    }
+  }
+  return out;
 }
 const g = () => E.st.globals;
 const fix = (t) => MFW.grammar(MFW.tidy(t), E.names(), g().genders || []);
@@ -1257,7 +1337,14 @@ async function resume() {
 function render() {
   const st = E.st;
   const { lines, blines, bt } = E.screenLines();
-  const body = fix(lines.join('\n')).split('\n');
+  const SEP = '\u0002';
+  // HUB headings are glued to their text in the data ("10 ПОКаждый раз"): give them their own line
+  const body0 = fix(lines.join(SEP)).split(SEP).map((ln) => ln.replace(/([^\s(«"—-])(Каждый раз|Всякий раз)/g, '$1\n$2'));
+  ICON_SEEN = new Set();
+  const labels = bt.map(([kind, i]) => (kind === 'link' || kind === 'enchant') ? fix(String(st.screen[i][1])).replace(/\*\*/g, '') : '');
+  const conds = conditions(body0, labels);
+  const seen = new Set();
+  const body = body0.map((ln, k) => (k === 0 ? ln : annotate(ln, seen)));
   // body lines again, grouped into blocks
   let html = '', para = [], pname = '';
   const flushP = () => { if (para.length) { html += rich(para.join('\n')); para = []; } };
@@ -1282,16 +1369,15 @@ function render() {
     para.push(ln); textLines.push(ln);
   }
   flushP();
-  const plain = body.join('\n');
+  const plain = body0.join('\n');
   const hist = (st.history || []).length;
 
   // buttons
   let choices = '';
-  const labels = [];
   bt.forEach(([kind, i], j0) => {
     const it = st.screen[i], j = j0 + 1;
     let lbl = '', pre = '', primary = bt.length === 1;
-    if (kind === 'link' || kind === 'enchant') lbl = fix(String(it[1])).replace(/\*\*/g, '');
+    if (kind === 'link' || kind === 'enchant') lbl = labels[j0];
     else if (kind === 'bid') {
       pre = `<div class="panel"><div class="ph">${MFW.truthy(it[2]) ? 'Голосование' : 'Торг'}</div>Каждый игрок выбирает тайно, затем все раскрывают одновременно на «3‑2‑1».</div>`;
       lbl = 'Все раскрыли, дальше';
@@ -1302,8 +1388,9 @@ function render() {
     } else if (kind === 'endgame') lbl = 'К финальному подсчёту';
     else if (kind === 'setupcont') lbl = 'Готово, дальше';
     else if (kind === 'special') lbl = 'Подтвердить';
-    labels.push(lbl);
-    choices += pre + `<button class="btn${primary ? ' primary' : ''}" data-b="${j}"><span class="num">${j}</span>${esc(lbl)}</button>`;
+    const cond = conds[j];
+    const inner = cond ? `<span class="bt"><span class="cond">${esc(annotate(cond, new Set()))}</span><span class="sub">${esc(lbl)}</span></span>` : esc(lbl);
+    choices += pre + `<button class="btn${primary ? ' primary' : ''}${cond ? ' hascond' : ''}" data-b="${j}"><span class="num">${j}</span>${inner}</button>`;
   });
 
   let extra = '';
