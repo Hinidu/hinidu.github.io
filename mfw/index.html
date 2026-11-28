@@ -8,88 +8,175 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Father's Work">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="theme-color" content="#16201c">
+<meta name="theme-color" content="#120e0b">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <style>
-/* Layout: one column "storybook" page, story text in a serif, controls pinned to the thumb zone. */
+@font-face { font-family: 'PT Serif'; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/pt-serif-latin-400-normal.woff2) format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: 'PT Serif'; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/pt-serif-cyrillic-400-normal.woff2) format('woff2'); unicode-range: U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116; }
+@font-face { font-family: 'PT Serif'; font-style: italic; font-weight: 400; font-display: swap; src: url(fonts/pt-serif-latin-400-italic.woff2) format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: 'PT Serif'; font-style: italic; font-weight: 400; font-display: swap; src: url(fonts/pt-serif-cyrillic-400-italic.woff2) format('woff2'); unicode-range: U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116; }
+@font-face { font-family: 'PT Serif'; font-style: normal; font-weight: 700; font-display: swap; src: url(fonts/pt-serif-latin-700-normal.woff2) format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: 'PT Serif'; font-style: normal; font-weight: 700; font-display: swap; src: url(fonts/pt-serif-cyrillic-700-normal.woff2) format('woff2'); unicode-range: U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116; }
+@font-face { font-family: 'Old Standard'; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/old-standard-tt-latin-400-normal.woff2) format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: 'Old Standard'; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/old-standard-tt-cyrillic-400-normal.woff2) format('woff2'); unicode-range: U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116; }
+@font-face { font-family: 'Old Standard'; font-style: italic; font-weight: 400; font-display: swap; src: url(fonts/old-standard-tt-latin-400-italic.woff2) format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: 'Old Standard'; font-style: italic; font-weight: 400; font-display: swap; src: url(fonts/old-standard-tt-cyrillic-400-italic.woff2) format('woff2'); unicode-range: U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116; }
+@font-face { font-family: 'Old Standard'; font-style: normal; font-weight: 700; font-display: swap; src: url(fonts/old-standard-tt-latin-700-normal.woff2) format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: 'Old Standard'; font-style: normal; font-weight: 700; font-display: swap; src: url(fonts/old-standard-tt-cyrillic-700-normal.woff2) format('woff2'); unicode-range: U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116; }
+/* Look: a Victorian scientist's journal. Parchment page, brass fittings, oxblood ink, verdigris for game panels.
+   Two lamps: "Пергамент" (light) and "Свеча" (dark, default at night). Story text in PT Serif for long reading,
+   headings in Old Standard (a 19th-century Russian book face). Controls pinned to the thumb zone. */
 :root {
-  --bg: #e9ece6; --paper: #f7f8f4; --ink: #1c2420; --muted: #5f6b64; --line: #c9d0c8;
-  --accent: #7d2a25; --accent-ink: #fff; --brass: #8a6d22; --panel: #e1e7e0; --secret: #20160f;
-  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --bg: #d8ccb2; --bg2: #c9b994; --paper: #f6eedb; --paper2: #efe3c6; --ink: #2a2118; --muted: #6e604c; --line: #cdbb94;
+  --accent: #8b2a1f; --accent-ink: #fbf3e2; --brass: #8a6a24; --brass2: #b8913f; --panel: #e9e2c9; --panel-edge: #4f7a64; --panel-ink: #2f4a3c;
+  --fresh: #8b2a1f; --fresh-bg: rgba(139, 42, 31, .07); --secret: #160f0a; --shadow: 0 1px 0 rgba(255,255,255,.5) inset, 0 6px 18px rgba(60, 40, 15, .18);
+  --vignette: radial-gradient(120% 70% at 50% 0%, rgba(255, 246, 220, .55), transparent 60%), radial-gradient(140% 90% at 50% 120%, rgba(90, 60, 20, .25), transparent 60%);
+  --grain: repeating-linear-gradient(0deg, rgba(120, 90, 40, .025) 0 1px, transparent 1px 3px);
+  --serif: "PT Serif", "Iowan Old Style", Georgia, serif;
+  --display: "Old Standard", "PT Serif", Georgia, serif;
   --sans: -apple-system, system-ui, "Segoe UI", Roboto, sans-serif;
+  --fs: 1.1rem;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-  --bg: #101513; --paper: #171e1b; --ink: #e3e7e1; --muted: #98a59d; --line: #2c3833;
-  --accent: #c9574c; --accent-ink: #fff; --brass: #cfac55; --panel: #1f2925; --secret: #0b0806; color-scheme: dark; } }
+  --bg: #120e0b; --bg2: #1d1611; --paper: #221a13; --paper2: #2a2017; --ink: #ecdfc5; --muted: #a8977a; --line: #4a3a28;
+  --accent: #b9432f; --accent-ink: #fff4e0; --brass: #d2a95a; --brass2: #a9823a; --panel: #1a2520; --panel-edge: #6fa58a; --panel-ink: #cfe3d6;
+  --fresh: #e0795f; --fresh-bg: rgba(224, 121, 95, .08); --secret: #0b0806; --shadow: 0 1px 0 rgba(255,220,160,.05) inset, 0 8px 24px rgba(0, 0, 0, .45);
+  --vignette: radial-gradient(110% 60% at 50% -5%, rgba(214, 150, 60, .16), transparent 60%), radial-gradient(140% 90% at 50% 120%, rgba(0, 0, 0, .6), transparent 60%);
+  --grain: repeating-linear-gradient(0deg, rgba(255, 220, 160, .012) 0 1px, transparent 1px 3px);
+  color-scheme: dark; } }
 :root[data-theme="dark"] {
-  --bg: #101513; --paper: #171e1b; --ink: #e3e7e1; --muted: #98a59d; --line: #2c3833;
-  --accent: #c9574c; --accent-ink: #fff; --brass: #cfac55; --panel: #1f2925; --secret: #0b0806; color-scheme: dark; }
+  --bg: #120e0b; --bg2: #1d1611; --paper: #221a13; --paper2: #2a2017; --ink: #ecdfc5; --muted: #a8977a; --line: #4a3a28;
+  --accent: #b9432f; --accent-ink: #fff4e0; --brass: #d2a95a; --brass2: #a9823a; --panel: #1a2520; --panel-edge: #6fa58a; --panel-ink: #cfe3d6;
+  --fresh: #e0795f; --fresh-bg: rgba(224, 121, 95, .08); --secret: #0b0806; --shadow: 0 1px 0 rgba(255,220,160,.05) inset, 0 8px 24px rgba(0, 0, 0, .45);
+  --vignette: radial-gradient(110% 60% at 50% -5%, rgba(214, 150, 60, .16), transparent 60%), radial-gradient(140% 90% at 50% 120%, rgba(0, 0, 0, .6), transparent 60%);
+  --grain: repeating-linear-gradient(0deg, rgba(255, 220, 160, .012) 0 1px, transparent 1px 3px);
+  color-scheme: dark; }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
-html, body { height: 100%; }
-body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 var(--sans); -webkit-text-size-adjust: 100%; }
+html, body { min-height: 100%; }
+body { margin: 0; background: var(--bg); background-image: var(--vignette); background-attachment: fixed; color: var(--ink); font: 16px/1.5 var(--sans); -webkit-text-size-adjust: 100%; }
 body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); background: var(--bg); z-index: 10; }
-.wrap { max-width: 680px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: calc(env(safe-area-inset-top, 0px) + 8px) calc(env(safe-area-inset-bottom, 0px) + 24px); }
-h1, h2 { font-family: var(--serif); font-weight: 600; text-wrap: balance; margin: 0; }
-h1 { font-size: 1.9rem; letter-spacing: .01em; }
-h2 { font-size: 1.25rem; }
-.eyebrow { font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.wrap { max-width: 680px; margin: 0 auto; padding-left: max(14px, env(safe-area-inset-left, 0px)); padding-right: max(14px, env(safe-area-inset-right, 0px)); padding-block: calc(env(safe-area-inset-top, 0px) + 6px) calc(env(safe-area-inset-bottom, 0px) + 28px); }
+h1, h2, h3 { font-family: var(--display); font-weight: 700; text-wrap: balance; margin: 0; letter-spacing: .01em; }
+h1 { font-size: 2.1rem; line-height: 1.1; }
+h2 { font-size: 1.3rem; }
+.eyebrow { font-family: var(--display); font-size: .78rem; letter-spacing: .22em; text-transform: uppercase; color: var(--brass); }
 button, input, select { font: inherit; color: inherit; }
-button { cursor: pointer; }
+button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
 :focus-visible { outline: 3px solid var(--brass); outline-offset: 2px; }
-.btn { display: block; width: 100%; text-align: left; padding: 14px 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--paper); font-size: 1rem; line-height: 1.35; }
-.btn:active { transform: translateY(1px); }
-.btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
-.btn .num { display: inline-block; min-width: 1.7em; font-weight: 700; color: var(--accent); }
-.btn.primary .num { color: inherit; }
-.btn.hascond { display: flex; gap: 4px; align-items: baseline; }
+/* ornaments */
+.rule { height: 7px; margin: 14px 0; border: 0; background:
+  linear-gradient(var(--brass), var(--brass)) center 1px / 100% 1px no-repeat,
+  linear-gradient(var(--brass), var(--brass)) center 5px / 100% 1px no-repeat; opacity: .55; }
+.fleuron { text-align: center; color: var(--brass); font-family: var(--display); letter-spacing: .6em; margin: 4px 0 12px; opacity: .8; font-size: .9rem; }
+/* buttons */
+.btn { display: block; width: 100%; text-align: left; padding: 13px 15px; border-radius: 12px; border: 1px solid var(--line); background: linear-gradient(var(--paper), var(--paper2)); font-family: var(--serif); font-size: 1.02rem; line-height: 1.35; box-shadow: var(--shadow); }
+.btn:active { transform: translateY(1px); filter: brightness(.97); }
+.btn.primary { background: linear-gradient(#a33626, var(--accent)); color: var(--accent-ink); border-color: #5e1a12; box-shadow: 0 0 0 1px var(--brass2) inset, var(--shadow); }
+:root[data-theme="dark"] .btn.primary { background: linear-gradient(#a13a28, #7c2618); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .btn.primary { background: linear-gradient(#a13a28, #7c2618); } }
+.btn.center { text-align: center; }
+.btn .num { display: inline-grid; place-items: center; flex: none; width: 1.75em; height: 1.75em; margin-right: 9px; border-radius: 50%; border: 1.5px solid var(--brass); color: var(--brass); font-family: var(--display); font-weight: 700; font-size: .9em; vertical-align: .05em; background: var(--paper); }
+.btn.primary .num { border-color: #e6c57b; color: #f6dfa8; background: rgba(0,0,0,.15); }
+.btn.hascond, .btn.plain { display: flex; gap: 2px; align-items: center; }
 .btn .bt { display: grid; gap: 3px; min-width: 0; }
-.btn .cond { font-weight: 600; }
-.btn .sub { font-size: .85rem; opacity: .75; }
+.btn .cond { font-weight: 700; }
+.btn .sub { font-size: .86rem; opacity: .78; font-style: italic; }
 .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 .stack { display: grid; gap: 10px; }
-.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); display: flex; gap: 8px; align-items: center; padding-block: 8px; border-bottom: 1px solid var(--line); margin-bottom: 14px; }
-.bar .title { flex: 1; min-width: 0; font-family: var(--serif); font-size: 1.02rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.chip { border: 1px solid var(--line); background: var(--paper); border-radius: 999px; padding: 7px 13px; font-size: .9rem; white-space: nowrap; }
+/* top bar */
+.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); background-image: var(--vignette); background-attachment: fixed; display: flex; gap: 6px; align-items: center; padding-block: 8px; margin-bottom: 12px; }
+.bar::after { content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 6px; background:
+  linear-gradient(var(--brass), var(--brass)) 0 0 / 100% 1px no-repeat, linear-gradient(var(--brass), var(--brass)) 0 4px / 100% 1px no-repeat; opacity: .45; }
+.bar .title { flex: 1; min-width: 0; font-family: var(--display); font-size: 1.05rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: center; }
+.bar .title small { display: block; font-size: .64rem; letter-spacing: .12em; text-transform: uppercase; color: var(--brass); line-height: 1.2; }
+.chip { border: 1px solid var(--line); background: var(--paper); border-radius: 999px; padding: 7px 12px; font-size: .92rem; white-space: nowrap; min-height: 38px; min-width: 40px; }
 .chip[disabled] { opacity: .4; }
-.story { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 18px 18px 8px; font-family: var(--serif); font-size: 1.08rem; line-height: 1.6; overflow-wrap: anywhere; }
+.chip[aria-pressed=true] { border-color: var(--brass); color: var(--brass); }
+/* the page */
+.story { position: relative; background: linear-gradient(var(--paper), var(--paper2)); background-image: var(--grain), linear-gradient(var(--paper), var(--paper2)); border: 1px solid var(--line); border-radius: 6px; padding: 20px 18px 10px; font-family: var(--serif); font-size: var(--fs); line-height: 1.62; overflow-wrap: anywhere; box-shadow: var(--shadow); }
+.story::before { content: ""; position: absolute; inset: 5px; border: 1px solid var(--brass); opacity: .28; border-radius: 3px; pointer-events: none; }
 .story p { margin: 0 0 12px; }
-.pname { font-family: var(--sans); font-size: .7rem; color: var(--muted); letter-spacing: .08em; margin-bottom: 8px; }
-.panel { font-family: var(--sans); font-size: .96rem; line-height: 1.5; background: var(--panel); border-radius: 10px; padding: 12px 14px; margin: 0 0 12px; border-left: 4px solid var(--brass); }
-.panel .ph { font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: var(--brass); font-weight: 700; margin-bottom: 4px; }
+.story h3.ttl { font-size: 1.32em; text-align: center; margin: 2px 6px 4px; color: var(--accent); line-height: 1.25; }
+:root[data-theme="dark"] .story h3.ttl { color: var(--brass); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .story h3.ttl { color: var(--brass); } }
+.pname { font-family: var(--sans); font-size: .62rem; color: var(--muted); letter-spacing: .08em; text-align: right; opacity: .55; margin: 4px 0 0; }
+.panel { font-family: var(--sans); font-size: calc(var(--fs) * .88); line-height: 1.5; background: var(--panel); color: var(--panel-ink); border-radius: 8px; padding: 12px 14px; margin: 0 0 12px; border: 1px solid color-mix(in srgb, var(--panel-edge) 45%, transparent); border-left: 4px solid var(--panel-edge); }
+.panel .ph { font-family: var(--display); font-size: .74rem; letter-spacing: .2em; text-transform: uppercase; color: var(--panel-edge); font-weight: 700; margin-bottom: 6px; }
+.panel .ph::before { content: "⚙ "; letter-spacing: 0; }
+.panel p { margin: 0 0 9px; }
+.panel p:last-child { margin-bottom: 0; }
+.panel.eor { border-left-color: var(--brass); background: color-mix(in srgb, var(--panel) 60%, var(--paper)); color: var(--ink); }
+.panel.eor .ph { color: var(--brass); }
 .note { font-family: var(--sans); font-size: .8rem; color: var(--muted); margin: 0 0 10px; }
-.banner { font-family: var(--sans); font-weight: 700; color: var(--accent); letter-spacing: .1em; text-transform: uppercase; font-size: .8rem; margin: 0 0 10px; }
-.icon { font-family: var(--sans); font-size: .82em; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 0 5px; white-space: nowrap; }
-.ilink { font-family: var(--sans); font-size: .85em; font-weight: 700; background: var(--accent); color: var(--accent-ink); border: 0; border-radius: 6px; padding: 1px 7px; margin: 0 2px; }
-.choices { margin-top: 14px; display: grid; gap: 10px; }
+.banner { font-family: var(--display); font-weight: 700; color: var(--accent); letter-spacing: .2em; text-transform: uppercase; font-size: .85rem; margin: 0 0 10px; text-align: center; }
+.icon { font-family: var(--sans); font-size: .8em; background: color-mix(in srgb, var(--brass) 14%, transparent); border: 1px solid color-mix(in srgb, var(--brass) 45%, transparent); border-radius: 6px; padding: 0 5px; white-space: nowrap; }
+.ilink { font-family: var(--display); font-size: .85em; font-weight: 700; background: var(--accent); color: var(--accent-ink); border: 1px solid var(--brass2); border-radius: 50%; min-width: 1.8em; height: 1.8em; padding: 0 4px; margin: 0 3px; vertical-align: .05em; }
+.ilink.locked { background: transparent; color: var(--muted); border-style: dashed; border-color: var(--muted); }
+/* "new this round" marks */
+.fresh { border-left: 3px solid var(--fresh); padding-left: 8px; margin-left: -11px; }
+.fl { background: var(--fresh-bg); box-decoration-break: clone; -webkit-box-decoration-break: clone; border-radius: 3px; padding: 1px 2px; }
+.newtag { display: inline-block; font: 700 .62rem/1.5 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--accent-ink); background: var(--fresh); border-radius: 4px; padding: 0 5px; margin-right: 6px; vertical-align: .15em; }
+.gate { border: 1.5px solid var(--accent); border-radius: 12px; padding: 14px 15px; background: color-mix(in srgb, var(--accent) 7%, var(--paper)); display: grid; gap: 10px; }
+.gate h2 { color: var(--accent); font-size: 1.15rem; }
+:root[data-theme="dark"] .gate h2 { color: var(--fresh); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .gate h2 { color: var(--fresh); } }
+.gate p { margin: 0; font-size: .95rem; }
+.gatetop { font-family: var(--display); text-align: center; letter-spacing: .14em; text-transform: uppercase; font-size: .8rem; color: var(--accent); margin: 0 0 10px; font-weight: 700; }
+:root[data-theme="dark"] .gatetop { color: var(--fresh); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .gatetop { color: var(--fresh); } }
+.choices { margin-top: 16px; display: grid; gap: 10px; }
 .hint { font-size: .88rem; color: var(--muted); }
 label.field { display: grid; gap: 4px; font-size: .9rem; color: var(--muted); }
 input[type=text], input[type=password], input[type=number], input[inputmode] { width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--paper); font-size: 1.05rem; }
+input[type=range] { width: 100%; accent-color: var(--brass); }
 .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; flex: none; }
-.seg button { border: 0; background: var(--paper); padding: 11px 13px; }
+.seg button { border: 0; background: var(--paper); padding: 10px 13px; min-height: 42px; }
+.seg button + button { border-left: 1px solid var(--line); }
 .seg button[aria-pressed=true] { background: var(--accent); color: var(--accent-ink); }
 .player { display: grid; grid-template-columns: 1.6em 1fr auto auto; gap: 8px; align-items: center; }
-.player .seat { font-weight: 700; color: var(--muted); text-align: center; }
+.player .seat { font-family: var(--display); font-weight: 700; color: var(--brass); text-align: center; }
 .x { border: 1px solid var(--line); background: var(--paper); border-radius: 10px; padding: 11px 13px; }
 .scen { display: grid; gap: 8px; }
-.scen button { text-align: left; padding: 14px 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--paper); }
+.scen button { text-align: left; padding: 14px 16px; border-radius: 10px; border: 1px solid var(--line); background: linear-gradient(var(--paper), var(--paper2)); box-shadow: var(--shadow); }
 .scen button[aria-pressed=true] { border-color: var(--accent); box-shadow: inset 0 0 0 2px var(--accent); }
-.scen b { font-family: var(--serif); font-size: 1.1rem; display: block; }
+.scen b { font-family: var(--display); font-size: 1.15rem; display: block; }
 .scen span { font-size: .85rem; color: var(--muted); }
-.secret { position: fixed; inset: 0; z-index: 20; background: var(--secret); color: #efe6da; display: grid; place-items: center; padding: max(24px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(24px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); }
-.secret .card { max-width: 460px; display: grid; gap: 18px; text-align: center; }
-.secret .lock { font-size: .75rem; letter-spacing: .2em; text-transform: uppercase; color: #cfac55; }
+.card { background: linear-gradient(var(--paper), var(--paper2)); border: 1px solid var(--line); border-radius: 12px; padding: 14px 15px; box-shadow: var(--shadow); }
+.setrow { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.setrow > span { font-family: var(--serif); }
+.secret { position: fixed; inset: 0; z-index: 20; background: var(--secret); background-image: radial-gradient(80% 50% at 50% 40%, rgba(200, 140, 60, .12), transparent 70%); color: #efe6da; display: grid; place-items: center; padding: max(24px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(24px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); }
+.secret .sc { max-width: 460px; display: grid; gap: 18px; text-align: center; }
+.secret .lock { font-family: var(--display); font-size: .8rem; letter-spacing: .3em; text-transform: uppercase; color: #d2a95a; }
 .secret p { font-family: var(--serif); font-size: 1.25rem; line-height: 1.5; margin: 0; }
-.secret .btn { text-align: center; background: #c9574c; color: #fff; border: 0; }
+.secret .btn { text-align: center; background: linear-gradient(#a33626, #7c2618); color: #fff; border: 1px solid #d2a95a; }
 .err { color: var(--accent); font-size: .9rem; }
 .status { font-size: .8rem; color: var(--muted); }
-.ok { color: #3d7a4a; }
-.cover h1 { font-size: 2.3rem; margin-top: 8vh; }
+.ok { color: #4f8a5a; }
+.cover { text-align: center; }
+.cover h1 { font-size: 2.5rem; margin-top: 7vh; }
+.cover .crest { font-size: 2.2rem; color: var(--brass); line-height: 1; }
 .muted { color: var(--muted); }
 .sep { height: 1px; background: var(--line); margin: 18px 0; }
-@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+/* endings */
+.endgrid { display: grid; gap: 8px; }
+.ending { display: flex; gap: 12px; align-items: center; padding: 11px 13px; border-radius: 10px; border: 1px solid var(--line); background: linear-gradient(var(--paper), var(--paper2)); }
+.ending .seal { flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-family: var(--display); font-weight: 700; }
+.ending.got .seal { background: radial-gradient(circle at 35% 30%, #c8553f, #7a2015); color: #f6dfa8; border: 1.5px solid var(--brass2); }
+.ending.got b { font-family: var(--display); font-size: 1.08rem; display: block; line-height: 1.25; }
+.ending.got span { font-size: .8rem; color: var(--muted); }
+.ending.locked { border-style: dashed; opacity: .7; }
+.ending.locked .seal { border: 1.5px dashed var(--muted); color: var(--muted); }
+.ending.locked { flex-wrap: wrap; gap: 8px 12px; }
+.ending.locked .seals { display: flex; gap: 6px; flex-wrap: wrap; }
+.ending.locked .seals .seal { width: 26px; height: 26px; font-size: .8rem; }
+.ending.locked .q { font-family: var(--display); letter-spacing: .4em; color: var(--muted); }
+.count { font-family: var(--display); color: var(--brass); font-size: .95rem; }
+.newend { text-align: center; border: 1.5px solid var(--brass); border-radius: 12px; padding: 14px; background: color-mix(in srgb, var(--brass) 10%, var(--paper)); }
+.newend b { font-family: var(--display); font-size: 1.15rem; display: block; color: var(--accent); }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 </style>
 </head>
 <body>
@@ -1036,7 +1123,7 @@ if (typeof window !== 'undefined') window.MFW = MFW;
 </script>
 <script>
 'use strict';
-const SALT = 'j+n8LLH9QHRYIxn9CQtLlQ==', ITER = 150000, VERSION = '20261030-0848';
+const SALT = 'M9LnIz9yx99V3Noy6X1FjA==', ITER = 150000, VERSION = '20261128-2157';
 const SCEN_INFO = {
   disease: { name: 'The Cost of Disease', ru: 'Цена болезни', sub: 'Жёлтая лихорадка, охотники и волки' },
   fear: { name: 'Fear of the Unknown', ru: 'Страх неизвестности', sub: 'Страх и политика, ведьмы и толпа' },
@@ -1057,7 +1144,207 @@ const LS = {
   set(k, v) { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } },
   del(k) { try { localStorage.removeItem(k); } catch (e) {} },
 };
-const SAVE = 'mfw.save', PASS = 'mfw.pass', SETUP = 'mfw.setup';
+const SAVE = 'mfw.save', PASS = 'mfw.pass', SETUP = 'mfw.setup', PREFS = 'mfw.prefs', ENDS = 'mfw.endings';
+
+// ---------------------------------------------------------------- preferences (look, text size, sound)
+const PREF = Object.assign({ theme: 'auto', fs: 0, sound: false, vol: 0.55 }, (() => { try { return JSON.parse(LS.get(PREFS)) || {}; } catch (e) { return {}; } })());
+const FS = [1.0, 1.1, 1.2, 1.32];   // text sizes, rem
+function applyPrefs() {
+  const r = document.documentElement;
+  if (PREF.theme === 'auto') r.removeAttribute('data-theme'); else r.setAttribute('data-theme', PREF.theme);
+  r.style.setProperty('--fs', FS[Math.max(0, Math.min(FS.length - 1, PREF.fs + 1))] + 'rem');
+  const dark = PREF.theme === 'dark' || (PREF.theme === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches);
+  document.querySelector('meta[name=theme-color]').setAttribute('content', dark ? '#120e0b' : '#d8ccb2');
+}
+function setPref(k, v) { PREF[k] = v; LS.set(PREFS, JSON.stringify(PREF)); applyPrefs(); }
+applyPrefs();
+
+// ---------------------------------------------------------------- endings (like the app's milestones)
+// Only codes live here: titles are learned from the screen when an ending is reached, so nothing is spoiled.
+const ENDINGS = {
+  disease: ['END-WolvesEvil1', 'END-WolvesEvil2', 'END-WolvesGood1', 'END-HuntersEvil1', 'END-HuntersEvil2', 'END-HunterGood1', 'END-NoUniGood', 'END-UniGood'],
+  fear: [1, 2, 3, 4, 5, 6, 7, 8].map((i) => 'FOTU-End' + i),
+  war: [1, 2, 3, 4, 5, 6, 7, 8].map((i) => 'ATOW-End' + i),
+};
+const ENDING_SCEN = {}; for (const [s, l] of Object.entries(ENDINGS)) for (const c of l) ENDING_SCEN[c] = s;
+const TOTAL_ENDINGS = Object.values(ENDINGS).reduce((a, l) => a + l.length, 0);
+function endings() {
+  let e; try { e = JSON.parse(LS.get(ENDS)); } catch (x) { e = null; }
+  if (!e) {   // first run: the ending already won on 2026-11-28
+    e = { 'END-NoUniGood': { t: 'Наследие будет жить', d: '2026-11-28', w: '' } };
+    LS.set(ENDS, JSON.stringify(e));
+  }
+  return e;
+}
+function markEnding(code, title, winner) {
+  const e = endings();
+  if (e[code]) return false;
+  const now = new Date(), d = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
+  e[code] = { t: title, d, w: winner || '' };
+  LS.set(ENDS, JSON.stringify(e));
+  return true;
+}
+const fmtDate = (d) => { const [y, m, dd] = d.split('-'); return +dd + ' ' + ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'][+m - 1] + ' ' + y; };
+
+// ---------------------------------------------------------------- sound
+// Everything is synthesised with Web Audio: no audio files, works offline, nothing to license.
+// Bed: a low drone and slow chords in the scenario's key, a crackling hearth or wind, sparse music-box notes.
+// Tension (generation and years) darkens the filter, adds dissonance and makes notes sparser and lower.
+// Cues: page turn, a tick for in-text buttons, a bell at the end of a round, a rumble on special events,
+// a hush on secret screens, a rising chord on a new ending.
+const SND = (() => {
+  let C = null, master = null, bed = null, verb = null, duck = null, noiseBuf = null, crackBuf = null;
+  let layers = null, timers = [], mood = { scen: null, t: 0 }, hushed = false;
+  const KEYS = {   // root (Hz) and scale (semitones) per scenario; null = title screen
+    disease: { root: 73.42, scale: [0, 2, 3, 5, 7, 8, 10], chords: [[0, 3, 7], [-4, 0, 3], [-2, 2, 5], [-5, -2, 3]], air: 'hearth' },
+    fear: { root: 61.74, scale: [0, 1, 3, 5, 7, 8, 10], chords: [[0, 3, 7], [1, 5, 8], [-2, 3, 7], [-4, 0, 3]], air: 'wind' },
+    war: { root: 65.41, scale: [0, 2, 3, 5, 7, 8, 11], chords: [[0, 3, 7], [-4, 0, 3], [-5, -1, 2], [-7, -4, 0]], air: 'hearth' },
+    null: { root: 69.3, scale: [0, 2, 3, 5, 7, 9, 10], chords: [[0, 3, 7], [-2, 2, 5], [-4, 0, 3]], air: 'hearth' },
+  };
+  const hz = (root, semi) => root * Math.pow(2, semi / 12);
+  function init() {
+    if (C) return true;
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return false;
+    try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
+    C = new AC();
+    master = C.createGain(); master.gain.value = 0;
+    const comp = C.createDynamicsCompressor(); comp.threshold.value = -18; comp.ratio.value = 3;
+    master.connect(comp); comp.connect(C.destination);
+    duck = C.createGain(); duck.connect(master);
+    bed = C.createGain(); bed.gain.value = 1; bed.connect(duck);
+    // reverb: decaying noise impulse
+    verb = C.createConvolver();
+    const len = Math.floor(C.sampleRate * 3.2), ir = C.createBuffer(2, len, C.sampleRate);
+    for (let ch = 0; ch < 2; ch++) { const d = ir.getChannelData(ch); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3.2); }
+    verb.buffer = ir;
+    const vg = C.createGain(); vg.gain.value = 0.55; verb.connect(vg); vg.connect(master);
+    noiseBuf = C.createBuffer(1, C.sampleRate * 2, C.sampleRate);
+    { const d = noiseBuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; }
+    // hearth crackle: sparse clicks of random size over a soft rumble, 6 s loop
+    crackBuf = C.createBuffer(1, C.sampleRate * 6, C.sampleRate);
+    { const d = crackBuf.getChannelData(0); let b = 0;
+      for (let i = 0; i < d.length; i++) { b = b * 0.995 + (Math.random() * 2 - 1) * 0.02; d[i] = b * 0.6; }
+      for (let k = 0; k < 140; k++) { const at = Math.floor(Math.random() * (d.length - 800)), a = Math.pow(Math.random(), 3) * 0.9, n = 40 + Math.random() * 500;
+        for (let j = 0; j < n; j++) d[at + j] += (Math.random() * 2 - 1) * a * Math.exp(-j / (n / 5)); } }
+    document.addEventListener('visibilitychange', () => { if (!C) return; if (document.hidden) C.suspend(); else if (PREF.sound) C.resume(); });
+    return true;
+  }
+  const now = () => C.currentTime;
+  function env(g, t, a, peak, r) { g.gain.cancelScheduledValues(t); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + a); g.gain.exponentialRampToValueAtTime(0.0001, t + a + r); }
+  function tone(freq, t, a, r, peak, type, dest, detune) {
+    const o = C.createOscillator(), g = C.createGain();
+    o.type = type || 'sine'; o.frequency.value = freq; if (detune) o.detune.value = detune;
+    o.connect(g); g.connect(dest); env(g, t, a, peak, r); o.start(t); o.stop(t + a + r + 0.1);
+    return o;
+  }
+  function noise(t, dur, f1, f2, q, peak, dest) {
+    const s = C.createBufferSource(), f = C.createBiquadFilter(), g = C.createGain();
+    s.buffer = noiseBuf; s.loop = true; f.type = 'bandpass'; f.Q.value = q;
+    f.frequency.setValueAtTime(f1, t); f.frequency.exponentialRampToValueAtTime(f2, t + dur);
+    s.connect(f); f.connect(g); g.connect(dest); env(g, t, dur * 0.3, peak, dur * 0.7); s.start(t, Math.random()); s.stop(t + dur + 0.1);
+  }
+  // ---- the bed
+  function stopBed() {
+    timers.forEach(clearTimeout); timers = [];
+    if (layers) { const t = now(); layers.out.gain.setTargetAtTime(0.0001, t, 1.2); const L = layers; setTimeout(() => L.nodes.forEach((n) => { try { n.stop(); } catch (e) {} }), 5000); }
+    layers = null;
+  }
+  function startBed() {
+    stopBed();
+    const K = KEYS[mood.scen] || KEYS.null, T = mood.t, t = now();
+    const out = C.createGain(); out.gain.value = 0.0001; out.connect(bed); out.gain.setTargetAtTime(1, t, 2.5);
+    const nodes = [];
+    // drone: root + fifth, detuned, through a slowly breathing low-pass
+    const lp = C.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 420 - T * 25; lp.Q.value = 2; lp.connect(out);
+    const lfo = C.createOscillator(), lfg = C.createGain(); lfo.frequency.value = 0.045; lfg.gain.value = 140; lfo.connect(lfg); lfg.connect(lp.frequency); lfo.start(); nodes.push(lfo);
+    const dg = C.createGain(); dg.gain.value = 0.07; dg.connect(lp);
+    [[0, -5], [0, 6], [7, 3], [-12, 0]].forEach(([s, dt]) => { const o = C.createOscillator(); o.type = 'sawtooth'; o.frequency.value = hz(K.root, s); o.detune.value = dt; o.connect(dg); o.start(); nodes.push(o); });
+    if (T >= 4) { const o = C.createOscillator(), g2 = C.createGain(); o.type = 'sine'; o.frequency.value = hz(K.root, 6 + 12); g2.gain.value = 0.006 + (T - 4) * 0.003; o.connect(g2); g2.connect(lp); o.start(); nodes.push(o); }   // tritone ghost
+    // air: hearth crackle or wind
+    if (K.air === 'hearth') {
+      const s = C.createBufferSource(), f = C.createBiquadFilter(), g2 = C.createGain();
+      s.buffer = crackBuf; s.loop = true; f.type = 'highpass'; f.frequency.value = 700; g2.gain.value = 0.11;
+      s.connect(f); f.connect(g2); g2.connect(out); s.start(); nodes.push(s);
+    } else {
+      const s = C.createBufferSource(), f = C.createBiquadFilter(), g2 = C.createGain();
+      s.buffer = noiseBuf; s.loop = true; f.type = 'bandpass'; f.Q.value = 1.4; f.frequency.value = 500; g2.gain.value = 0.035;
+      const w = C.createOscillator(), wg = C.createGain(); w.frequency.value = 0.07; wg.gain.value = 300; w.connect(wg); wg.connect(f.frequency); w.start();
+      s.connect(f); f.connect(g2); g2.connect(out); s.start(); nodes.push(s, w);
+    }
+    layers = { out, nodes };
+    // slow chords
+    let ci = 0;
+    const chord = () => {
+      if (!layers || layers.out !== out) return;
+      const tt = now(), ch = K.chords[ci++ % K.chords.length], len = 9 + Math.random() * 4;
+      ch.forEach((s, k) => { tone(hz(K.root * 2, s), tt + k * 0.25, 3.5, len, 0.022, 'triangle', verb, (Math.random() - 0.5) * 8); tone(hz(K.root * 4, s), tt + k * 0.25, 4, len, 0.006, 'sine', verb); });
+      if (T >= 6 && Math.random() < 0.5) tone(hz(K.root * 4, ch[0] + 1), tt + 1, 4, len, 0.006, 'sine', verb);   // a rub of a semitone
+      timers.push(setTimeout(chord, (len + 3 + Math.random() * 6) * 1000));
+    };
+    timers.push(setTimeout(chord, 1500));
+    // music box: sparse notes, lower and rarer as things darken
+    const box = () => {
+      if (!layers || layers.out !== out) return;
+      const tt = now(), n = 1 + Math.floor(Math.random() * 3);
+      for (let k = 0; k < n; k++) {
+        const deg = K.scale[Math.floor(Math.random() * K.scale.length)], oct = T >= 5 ? 3 : 4;
+        const f = hz(K.root * Math.pow(2, oct - 1) * 2, deg);
+        tone(f, tt + k * 0.42, 0.005, 2.4, 0.03, 'sine', verb); tone(f * 4.02, tt + k * 0.42, 0.003, 0.5, 0.006, 'sine', verb);
+      }
+      timers.push(setTimeout(box, (7 + T * 1.2 + Math.random() * 12) * 1000));
+    };
+    timers.push(setTimeout(box, 5000));
+    // war: distant guns now and then
+    if (mood.scen === 'war') {
+      const gun = () => { if (!layers || layers.out !== out) return; const tt = now();
+        const o = tone(48, tt, 0.01, 1.6, 0.12, 'sine', out); o.frequency.setValueAtTime(70, tt); o.frequency.exponentialRampToValueAtTime(32, tt + 1.2);
+        noise(tt, 1.8, 300, 80, 0.7, 0.05, out); timers.push(setTimeout(gun, (25 + Math.random() * 50) * 1000)); };
+      timers.push(setTimeout(gun, 12000));
+    }
+  }
+  function volume() { if (!C) return; master.gain.setTargetAtTime(PREF.sound ? PREF.vol * 0.9 : 0.0001, now(), 0.4); }
+  function set(on) {
+    setPref('sound', on);
+    if (on) { if (!init()) return; C.resume(); volume(); if (!layers) startBed(); cue('tick'); }
+    else if (C) { volume(); setTimeout(() => { if (!PREF.sound) { stopBed(); C.suspend(); } }, 800); }
+  }
+  // iOS only starts audio inside a tap: if sound was left on, start on the first touch
+  const wake = () => { if (PREF.sound && init()) { C.resume(); volume(); if (!layers) startBed(); } };
+  document.addEventListener('pointerdown', wake, { capture: true });
+  return {
+    set, volume, toggle() { set(!PREF.sound); },
+    mood(scen, era, special) {
+      const t = era ? era.g * 3 + era.y : 0;
+      const changed = scen !== mood.scen || t !== mood.t;
+      mood = { scen, t };
+      if (!C || !PREF.sound) return;
+      if (changed || !layers) startBed();
+      if (special) cue('dread');
+    },
+    hush(on) { if (on === hushed || !C) { hushed = on; return; } hushed = on; duck.gain.setTargetAtTime(on ? 0.25 : 1, now(), 0.6); if (on && PREF.sound) cue('whisper'); },
+    cue: (k) => cue(k),
+  };
+  function cue(k) {
+    if (!C || !PREF.sound || C.state !== 'running') return;
+    const t = now() + 0.01, K = KEYS[mood.scen] || KEYS.null;
+    if (k === 'page') { noise(t, 0.32, 900, 3800, 0.9, 0.09, master); noise(t + 0.12, 0.22, 2400, 1200, 1.2, 0.04, master); }
+    else if (k === 'tick') { tone(1850, t, 0.002, 0.07, 0.05, 'square', master); tone(2770, t + 0.05, 0.002, 0.06, 0.03, 'square', master); }
+    else if (k === 'bell') {   // a small brass bell: inharmonic partials
+      const f = hz(K.root * 8, 0);
+      [[1, 0.09, 3.5], [2.76, 0.04, 2.2], [5.4, 0.02, 1.2], [0.5, 0.03, 4]].forEach(([m, a, r]) => tone(f * m, t, 0.004, r, a, 'sine', verb));
+      [[1, 0.05, 2.5], [2.76, 0.02, 1.6]].forEach(([m, a, r]) => tone(f * m, t, 0.004, r, a, 'sine', master));
+    } else if (k === 'dread') {
+      const o = tone(hz(K.root, -12), t, 1.2, 4, 0.12, 'sawtooth', master); o.frequency.setValueAtTime(hz(K.root, -12), t); o.frequency.linearRampToValueAtTime(hz(K.root, -13), t + 5);
+      [0, 1, 6].forEach((s) => tone(hz(K.root * 2, s), t + 0.3, 1.5, 4, 0.02, 'triangle', verb));
+      noise(t, 3, 120, 60, 0.8, 0.08, master);
+    } else if (k === 'whisper') { noise(t, 1.6, 3000, 5000, 3, 0.02, verb); }
+    else if (k === 'triumph') {
+      [0, 4, 7, 12, 16].forEach((s, i) => { tone(hz(K.root * 4, s), t + i * 0.28, 0.02, 4.5, 0.05, 'triangle', verb); tone(hz(K.root * 8, s), t + i * 0.28, 0.005, 2, 0.02, 'sine', verb); });
+      tone(hz(K.root * 2, 0), t, 1.5, 6, 0.05, 'sawtooth', verb);
+    }
+  }
+})();
 
 // ---------------------------------------------------------------- data
 const b64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
@@ -1101,12 +1388,26 @@ function save() {
     if (!LS.set(SAVE, MFW.serialize(st))) flash = 'Не получилось сохранить партию в памяти телефона.';
   }
 }
-function act(fn) {
+// The round's text changes after "End of round": the next screen with a HUB is shown with its
+// buttons hidden until the players press "Прочитали" (st.gate), and new paragraphs are marked.
+const ERA_G = { First: 0, Second: 1, Third: 2 }, ERA_Y = { Early: 0, Middle: 1, Late: 2 };
+function act(fn, kind) {
   const st = E.st, hist = st.history || [];
   const snap = MFW.snapshot(st);
+  let eor = '';
+  if (kind === 'progress') { const it = E.st.screen[E.buttons().find((b) => b[0] === 'progress')[1]]; eor = MFW_EOR()[it[1]] || ''; }
+  if (kind === 'special') { const it = E.st.screen[E.buttons().find((b) => b[0] === 'special')[1]]; eor = String(it[1]) + ' ' + String(it[2]); }
   try {
     const r = fn();
+    if (kind === 'progress' || kind === 'special') E.st.gate = { prev: E.st.lastParas || null, read: false };
+    else if (E.st.gate && E.st.gate.read) delete E.st.gate;
+    const m = /The (Early|Middle|Late) Years of the (First|Second|Third) Generation/.exec(eor);
+    const rr = /(Ранние|Средние|Поздние) годы (первого|второго|третьего) Поколения/i.exec(eor);
+    let ey = m ? [ERA_Y[m[1]], ERA_G[m[2]]] : rr ? [{ ранние: 0, средние: 1, поздние: 2 }[rr[1].toLowerCase()], { первого: 0, второго: 1, третьего: 2 }[rr[2].toLowerCase()]] : null;
+    if (!ey && /Конец Поколения/i.test(eor)) ey = [2, (E.st.era || { g: 0 }).g];
+    if (ey) { let gg = ey[1], y = ey[0] + 1; if (y > 2) { y = 0; gg = Math.min(2, gg + 1); } E.st.era = { g: gg, y }; }
     E.st.history = hist.concat([snap]).slice(-40);
+    SND.cue(kind === 'progress' || kind === 'special' ? 'bell' : kind === 'inline' ? 'tick' : 'page');
     save(); render(); window.scrollTo(0, 0);
     return r;
   } catch (ex) {
@@ -1126,12 +1427,29 @@ function back() {
 
 // ---------------------------------------------------------------- helpers
 const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-function rich(s) {
-  let h = esc(s);
+// Line keys (without English glosses and button numbers) let a new round's HUB mark what changed.
+let PCTX = { prev: null, all: [], gated: false, hub: false };
+const pkey = (p) => p.replace(/\s\((?=[A-Z])[^()]*\)/g, '').replace(/\[\d{1,2}\]/g, '').replace(/\*\*/g, '').replace(/[\s.…—–-]+/g, ' ').trim();
+function richLine(l) {
+  let h = esc(l);
   h = h.replace(/\*\*([\s\S]*?)\*\*/g, '<b>$1</b>').replace(/\*\*/g, '');
-  h = h.replace(/\[(\d{1,2})\]/g, (a, n) => '<button class="ilink" data-b="' + n + '" aria-label="Кнопка ' + n + '">' + n + '</button>');
+  h = h.replace(/\[(\d{1,2})\]/g, (a, n) => PCTX.gated ? '<span class="ilink locked" aria-label="Кнопка ' + n + ' появится после чтения">' + n + '</span>'
+    : '<button class="ilink" data-b="' + n + '" data-inline="1" aria-label="Кнопка ' + n + '">' + n + '</button>');
   h = h.replace(/\[([A-Za-z][A-Za-z0-9_]*)\]/g, (a, n) => '<span class="icon">' + esc(iconText(n)) + '</span>');
-  return h.split(/\n{2,}/).map((p) => p.trim()).filter(Boolean).map((p) => '<p>' + p.replace(/\n/g, '<br>') + '</p>').join('');
+  return h;
+}
+function rich(s) {
+  return s.split(/\n{2,}/).map((p) => p.trim()).filter(Boolean).map((p) => {
+    const ls = p.split('\n'); let nf = 0;
+    const hs = ls.map((l) => {
+      const k = pkey(l);
+      if (!PCTX.hub || !/\p{L}{3}/u.test(k)) return richLine(l);
+      PCTX.all.push(k);
+      if (PCTX.prev && !PCTX.prev.has(k)) { nf++; PCTX.nnew = (PCTX.nnew || 0) + 1; return '<span class="fl"><span class="newtag">новое</span>' + richLine(l) + '</span>'; }
+      return richLine(l);
+    });
+    return '<p' + (nf ? ' class="fresh"' : '') + '>' + hs.join('<br>') + '</p>';
+  }).join('');
 }
 // English names of icons, so they match the components in the box
 const ICON_EN = { Creepy: 'Creepy', StorybookToken: 'Storybook token', HeartToken: 'Heart token', Insanity: 'Insanity', AngryMob: 'Angry Mob',
@@ -1252,7 +1570,7 @@ function viewLock(err) {
 }
 
 function viewHome() {
-  secretEl.hidden = true;
+  secretEl.hidden = true; SND.hush(false);
   const saved = LS.get(SAVE);
   let info = '';
   if (saved) {
@@ -1260,22 +1578,65 @@ function viewHome() {
       const st = JSON.parse(saved);
       const sc = SCEN_INFO[MFW.CLS2SCEN[st.cls]];
       const names = ['A', 'B', 'C', 'D', 'E'].map((c) => st.globals['name' + c]).filter(Boolean);
-      info = `<div class="stack"><button class="btn primary" id="cont"><b>Продолжить партию</b><br><span style="opacity:.85">${esc(sc.name)} · ${esc(names.join(', '))} · ${esc(st.globals.townName)}</span></button></div>`;
+      info = `<button class="btn primary center" id="cont"><b style="font-family:var(--display);font-size:1.15rem">Продолжить партию</b><br><span style="opacity:.85;font-size:.9rem">${esc(sc.name)} · ${esc(names.join(', '))} · ${esc(st.globals.townName)}</span></button>`;
     } catch (e) { info = ''; }
   }
+  const got = Object.keys(endings()).length;
   app.innerHTML = `
-  <div class="stack" style="gap:18px">
-    <div class="cover stack" style="gap:6px"><div class="eyebrow">Книга историй · офлайн</div><h1>My Father's Work</h1></div>
+  <div class="stack" style="gap:16px">
+    <div class="cover stack" style="gap:6px"><div class="crest"><svg width="46" height="52" viewBox="0 0 46 52" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3h12M19 3v15L6 42a5 5 0 0 0 4.4 7h25.2A5 5 0 0 0 40 42L27 18V3"/><path d="M11 34h24" opacity=".6"/><circle cx="19" cy="41" r="2" fill="currentColor" stroke="none" opacity=".7"/><circle cx="26" cy="37" r="1.4" fill="currentColor" stroke="none" opacity=".6"/><circle cx="24" cy="44" r="1.2" fill="currentColor" stroke="none" opacity=".5"/></svg></div><div class="eyebrow">Книга историй · офлайн</div><h1>My Father's Work</h1><div class="fleuron">✶ ✶ ✶</div></div>
     ${info}
+    <button class="btn plain" id="ends"><span class="num">✦</span><span class="bt"><b style="font-family:var(--display)">Концовки</b><span class="sub">Открыто ${got} из ${TOTAL_ENDINGS}</span></span></button>
     <div class="stack"><h2>${saved ? 'Или новая партия' : 'Новая партия'}</h2>
-      <p class="hint">${saved ? 'Новая партия заменит сохранённую.' : 'Партия сохраняется в телефоне после каждого нажатия.'}</p>
+      <p class="hint" style="margin:0">${saved ? 'Новая партия заменит сохранённую.' : 'Партия сохраняется в телефоне после каждого нажатия.'}</p>
       <button class="btn" id="new">Настроить новую партию</button>
+    </div>
+    <div class="rule"></div>
+    <div class="card stack" style="gap:14px"><h2 style="font-size:1.1rem">Настройки</h2>
+      <div class="setrow"><span>Оформление</span><div class="seg" role="group" aria-label="Оформление">
+        ${[['auto', 'Авто'], ['light', 'Пергамент'], ['dark', 'Свеча']].map(([k, t]) => `<button data-th="${k}" aria-pressed="${PREF.theme === k}">${t}</button>`).join('')}</div></div>
+      <div class="setrow"><span>Размер текста</span><div class="seg" role="group" aria-label="Размер текста">
+        ${[[-1, 'A−'], [0, 'A'], [1, 'A+'], [2, 'A++']].map(([k, t]) => `<button data-fs="${k}" aria-pressed="${PREF.fs === k}">${t}</button>`).join('')}</div></div>
+      <div class="setrow"><span>Музыка и звуки</span><div class="seg" role="group" aria-label="Звук">
+        <button data-snd="1" aria-pressed="${PREF.sound}">Вкл</button><button data-snd="0" aria-pressed="${!PREF.sound}">Выкл</button></div></div>
+      <label class="field" for="vol">Громкость<input type="range" id="vol" min="0.05" max="1" step="0.05" value="${PREF.vol}"></label>
+      <p class="hint" style="margin:0">Звук рождается прямо в телефоне, без интернета: тихий фон лаборатории, который мрачнеет к третьему поколению, и короткие сигналы на события. На iPhone проверь, что не включён беззвучный режим.</p>
     </div>
     <p class="status" id="sw"></p>
   </div>`;
   swStatus();
-  const c = document.getElementById('cont'); if (c) c.onclick = resume;
+  const c = document.getElementById('cont'); if (c) c.onclick = () => { SND.cue('page'); resume(); };
   document.getElementById('new').onclick = () => viewSetup();
+  document.getElementById('ends').onclick = () => viewEndings(viewHome);
+  app.querySelectorAll('[data-th]').forEach((b) => b.onclick = () => { setPref('theme', b.dataset.th); viewHome(); });
+  app.querySelectorAll('[data-fs]').forEach((b) => b.onclick = () => { setPref('fs', +b.dataset.fs); viewHome(); });
+  app.querySelectorAll('[data-snd]').forEach((b) => b.onclick = () => { SND.set(b.dataset.snd === '1'); viewHome(); });
+  document.getElementById('vol').oninput = (e) => { setPref('vol', +e.target.value); SND.volume(); };
+  document.getElementById('vol').onchange = () => SND.cue('tick');
+  SND.mood(null);
+}
+
+// Endings, spoiler-free: an ending stays a sealed blank until it has been reached at the table.
+function viewEndings(onBack) {
+  secretEl.hidden = true;
+  const e = endings(), got = Object.keys(e).length;
+  const sec = Object.entries(ENDINGS).map(([s, codes]) => {
+    const have = codes.filter((c) => e[c]).sort((a, b) => e[a].d.localeCompare(e[b].d));
+    const locked = codes.length - have.length;
+    return `<div class="stack" style="gap:8px"><div class="row" style="justify-content:space-between"><h2 style="font-size:1.15rem">${esc(SCEN_INFO[s].name)}</h2><span class="count">${have.length} / ${codes.length}</span></div>
+      <div class="endgrid">
+      ${have.map((c) => `<div class="ending got"><div class="seal">✦</div><div><b>${esc(e[c].t || 'Концовка')}</b><span>${esc(fmtDate(e[c].d))}${e[c].w && e[c].w !== 'The family' ? ' · победа: ' + esc(e[c].w) : e[c].w ? ' · победа всей семьи' : ''}</span></div></div>`).join('')}
+      ${locked ? `<div class="ending locked"><div class="seals">${Array.from({ length: locked }, () => '<span class="seal">?</span>').join('')}</div><span class="hint">ещё ${locked} не открыто</span></div>` : ''}
+      </div></div>`;
+  }).join('<div class="rule"></div>');
+  app.innerHTML = `
+  <div class="bar"><button class="chip" id="bk">← Назад</button><div class="title"><small>Вехи семьи</small>Концовки</div><span class="count" style="min-width:52px;text-align:right">${got} / ${TOTAL_ENDINGS}</span></div>
+  <div class="stack" style="gap:16px">
+    <p class="hint" style="margin:0">Закрытые концовки не показывают ни названий, ни намёков. Новая отмечается сама, когда партия до неё доходит.</p>
+    ${sec}
+  </div>`;
+  document.getElementById('bk').onclick = onBack;
+  window.scrollTo(0, 0);
 }
 
 function viewSetup() {
@@ -1296,7 +1657,7 @@ function viewSetup() {
       </div>
       <label class="field" for="town">Название города<input type="text" id="town" value="${esc(s.town)}"></label>
       <div class="err" id="err"></div>
-      <button class="btn primary" id="go" style="text-align:center">Начать</button>
+      <button class="btn primary center" id="go">Начать</button>
     </div>`;
     const keep = () => { s.players.forEach((p, i) => { p.n = document.getElementById('pn' + i).value.trim(); }); s.town = document.getElementById('town').value.trim(); };
     document.getElementById('home').onclick = () => viewHome();
@@ -1316,7 +1677,7 @@ function viewSetup() {
         const d = await scenData(s.scen);
         SCEN = s.scen;
         E = MFW.newState(s.scen, d, names, s.players.map((p) => p.g), s.town || 'Вороново');
-        E.st.history = []; revealed = -1; save(); render(); window.scrollTo(0, 0);
+        E.st.history = []; E.st.era = { g: 0, y: 0 }; revealed = -1; save(); SND.cue('page'); render(); window.scrollTo(0, 0);
       } catch (ex) { err.textContent = 'Не получилось начать: ' + ex.message; console.error(ex); }
     };
   };
@@ -1334,6 +1695,10 @@ async function resume() {
 }
 
 // The game screen.
+let SPECIAL_AT = -1;
+const SPK = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor" fill-opacity=".25"/>';
+const SPK_ON = SPK + '<path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>', SPK_OFF = SPK + '<path d="M17 9l5 6M22 9l-5 6"/></svg>';
+const GEN_RU = ['I пок.', 'II пок.', 'III пок.'], YRS_RU = ['ранние годы', 'средние годы', 'поздние годы'];
 function render() {
   const st = E.st;
   const { lines, blines, bt } = E.screenLines();
@@ -1345,10 +1710,14 @@ function render() {
   const conds = conditions(body0, labels);
   const seen = new Set();
   const body = body0.map((ln, k) => (k === 0 ? ln : annotate(ln, seen)));
+  const hasHub = body.some((ln) => ln.startsWith('[HUB PANEL] '));
+  const gateOn = !!(st.gate && hasHub);
+  const gated = gateOn && !st.gate.read;
+  PCTX = { prev: gateOn && st.gate.prev ? new Set(st.gate.prev) : null, all: [], gated };
   // body lines again, grouped into blocks
-  let html = '', para = [], pname = '';
+  let html = '', para = [], pname = '', title = '';
   const flushP = () => { if (para.length) { html += rich(para.join('\n')); para = []; } };
-  let needInput = null, scoring = false, theEnd = false;
+  let needInput = null, scoring = false, theEnd = false, special = false;
   const textLines = [];
   for (const ln of body) {
     let m;
@@ -1356,21 +1725,45 @@ function render() {
     if ((m = /^\[(HUB PANEL|SETUP PANEL|SETUP POPUP)\] ([\s\S]*)$/.exec(ln))) {
       flushP();
       const t = { 'HUB PANEL': 'HUB', 'SETUP PANEL': 'Подготовка', 'SETUP POPUP': 'Подготовка' }[m[1]];
-      html += `<div class="panel"><div class="ph">${t}</div>${rich(m[2])}</div>`; continue;
+      PCTX.hub = m[1] === 'HUB PANEL';
+      html += `<div class="panel"><div class="ph">${t}</div>${rich(m[2])}</div>`; PCTX.hub = false; continue;
     }
     if ((m = /^\[POPUP\] ([\s\S]*?): ([\s\S]*)$/.exec(ln))) { flushP(); html += `<div class="panel"><div class="ph">${esc(m[1])}</div>${rich(m[2])}</div>`; continue; }
     if ((m = /^\[POPUP ([^\]]*)\] ([\s\S]*)$/.exec(ln))) { flushP(); html += `<div class="panel"><div class="ph">${esc(m[1])}</div>${rich(m[2])}</div>`; continue; }
     if ((m = /^\[INPUT REQUIRED\] ([\s\S]*?)  \(type: (\w+)\) -> use: input VALUE$/.exec(ln))) { flushP(); needInput = { prompt: m[1], type: m[2] }; continue; }
-    if (/^\*\*\* SPECIAL EVENT \*\*\*$/.test(ln)) { flushP(); html += '<div class="banner">Особое событие</div>'; continue; }
+    if (/^\*\*\* SPECIAL EVENT \*\*\*$/.test(ln)) { flushP(); special = true; html += '<div class="banner">✦ Особое событие ✦</div>'; continue; }
     if (/^\*\*\* THE END/.test(ln)) { theEnd = true; continue; }
     if (/^Final scoring:/.test(ln)) { scoring = true; continue; }
-    if ((m = /^\[END OF GENERATION popup\] ([\s\S]*)$/.exec(ln))) { flushP(); html += `<div class="panel"><div class="ph">Конец поколения</div>${rich(m[1])}</div>`; continue; }
+    if ((m = /^\[END OF GENERATION popup\] ([\s\S]*)$/.exec(ln))) { flushP(); html += `<div class="panel eor"><div class="ph">Конец поколения</div>${rich(m[1])}</div>`; continue; }
     if (/^\((app call|stopped at|no code|unknown passage|missing action)/.test(ln)) { flushP(); html += `<div class="note">${esc(ln)}</div>`; continue; }
+    // the first short line of the page is its title (as in the app)
+    if (!html && !para.length && !title) {
+      const [first, ...rest] = ln.split('\n');
+      const f = first.trim();
+      if (f && f.length <= 70 && !/[.:,;]$/.test(f) && !/\[\d/.test(f)) {
+        title = f; html += `<h3 class="ttl">${rich(f).replace(/<\/?p[^>]*>/g, '').replace(/<span class="newtag">новое<\/span>/, '')}</h3><div class="fleuron">✶ ✶ ✶</div>`;
+        if (rest.join('\n').trim()) { para.push(rest.join('\n')); textLines.push(rest.join('\n')); }
+        continue;
+      }
+    }
     para.push(ln); textLines.push(ln);
   }
   flushP();
+  if (hasHub && !gated) st.lastParas = PCTX.all;
   const plain = body0.join('\n');
   const hist = (st.history || []).length;
+
+  // endings: remember the first time each one is reached
+  let endNote = '';
+  if (ENDING_SCEN[st.passage]) {
+    const code = st.passage, tl = title || (textLines[0] || '').split('\n')[0].trim();
+    const isNew = markEnding(code, tl, g().winnerName);
+    const got = Object.keys(endings()).length;
+    if (isNew) { SND.cue('triumph'); }
+    endNote = isNew
+      ? `<div class="newend"><div class="eyebrow">Открыта новая концовка</div><b>${esc(tl)}</b><span class="count">${got} из ${TOTAL_ENDINGS}</span></div>`
+      : `<div class="newend"><div class="eyebrow">Эта концовка уже открыта</div><span class="count">Всего открыто: ${got} из ${TOTAL_ENDINGS}</span></div>`;
+  }
 
   // buttons
   let choices = '';
@@ -1383,62 +1776,80 @@ function render() {
       lbl = 'Все раскрыли, дальше';
     } else if (kind === 'progress') {
       const eor = (MFW_EOR()[it[1]]) || '';
-      pre = `<div class="panel"><div class="ph">Конец раунда</div>${rich(eorRu(eor))}</div>`;
+      pre = `<div class="panel eor"><div class="ph">Конец раунда</div>${rich(eorRu(eor))}</div>`;
       lbl = 'Сделали, дальше';
     } else if (kind === 'endgame') lbl = 'К финальному подсчёту';
     else if (kind === 'setupcont') lbl = 'Готово, дальше';
     else if (kind === 'special') lbl = 'Подтвердить';
     const cond = conds[j];
-    const inner = cond ? `<span class="bt"><span class="cond">${esc(annotate(cond, new Set()))}</span><span class="sub">${esc(lbl)}</span></span>` : esc(lbl);
-    choices += pre + `<button class="btn${primary ? ' primary' : ''}${cond ? ' hascond' : ''}" data-b="${j}"><span class="num">${j}</span>${inner}</button>`;
+    const inner = cond ? `<span class="bt"><span class="cond">${esc(annotate(cond, new Set()))}</span><span class="sub">${esc(lbl)}</span></span>` : `<span class="bt">${esc(lbl)}</span>`;
+    choices += pre + `<button class="btn${primary ? ' primary' : ''} ${cond ? 'hascond' : 'plain'}" data-b="${j}"><span class="num">${j}</span>${inner}</button>`;
   });
+  if (gated) {
+    const now = new Set(PCTX.all), gone = PCTX.prev ? [...PCTX.prev].filter((k) => !now.has(k)).map((k) => k.replace(/\[[A-Za-z]\w*\]\s*/g, '').trim()).filter((k) => /\p{L}{3}/u.test(k) && !PCTX.all.some((n) => n.replace(/\[[A-Za-z]\w*\]\s*/g, '').slice(0, 30) === k.slice(0, 30))).slice(0, 4) : [];
+    choices = `<div class="gate"><h2>Новый раунд: описание изменилось</h2>
+      <p>Прочитайте страницу целиком${PCTX.nnew ? ': строки с пометкой <span class="newtag">новое</span> появились только сейчас' : PCTX.prev && !gone.length ? '. Правила HUB с прошлого раунда не поменялись, но заголовок, событие раунда и подготовка могли' : ''}. Кнопки раунда появятся после этого.</p>
+      ${gone.length ? `<p class="hint">Исчезло с прошлого раунда: ${gone.map((k) => '«' + esc(k.length > 70 ? k.slice(0, 68) + '…' : k) + '»').join(', ')}.</p>` : ''}
+      <button class="btn primary center" id="gateok">Прочитали, показать кнопки</button></div>`;
+  }
 
   let extra = '';
   if (needInput) {
-    extra = `<form id="inp" class="stack"><label class="field" for="iv">${rich(needInput.prompt).replace(/<\/?p>/g, '')}
+    extra = `<form id="inp" class="stack"><label class="field" for="iv">${rich(needInput.prompt).replace(/<\/?p[^>]*>/g, '')}
       <input id="iv" ${needInput.type === 'number' ? 'inputmode="numeric" pattern="[0-9]*"' : 'type="text" autocapitalize="off" autocorrect="off"'} autocomplete="off"></label>
-      <button class="btn primary" style="text-align:center">Ввести</button></form>`;
+      <button class="btn primary center">Ввести</button></form>`;
   }
   if (scoring && st.tie) extra = tieForm();
   else if (scoring) extra = scoreForm();
-  if (theEnd) extra += `<div class="panel"><div class="ph">Конец игры</div>Это была последняя страница. Победитель: <b>${esc(g().winnerName === 'The family' ? 'вся семья' : g().winnerName)}</b>.</div>
-    <button class="btn" id="tohome" style="text-align:center">На главный экран</button>`;
+  if (theEnd) extra += `<div class="panel eor"><div class="ph">Конец игры</div>Это была последняя страница. Победитель: <b>${esc(g().winnerName === 'The family' ? 'вся семья' : g().winnerName)}</b>.</div>
+    ${endNote}<button class="btn center" id="toends">Все концовки</button><button class="btn center" id="tohome">На главный экран</button>`;
+  else if (endNote) extra += endNote;
 
+  const era = st.era || { g: 0, y: 0 };
   app.innerHTML = `
   <div class="bar">
     <button class="chip" id="home" aria-label="Главный экран">☰</button>
-    <div class="title">${esc(SCEN_INFO[SCEN].name)}</div>
+    <button class="chip snd" id="snd" aria-pressed="${PREF.sound}" aria-label="${PREF.sound ? 'Выключить звук' : 'Включить звук'}">${PREF.sound ? SPK_ON : SPK_OFF}</button>
+    <div class="title">${st.era ? `<small>${GEN_RU[era.g]} · ${YRS_RU[era.y]}</small>` : ''}${esc(SCEN_INFO[SCEN].name)}</div>
     <button class="chip" id="back" ${hist ? '' : 'disabled'}>↶ Назад</button>
   </div>
   ${flash ? '<p class="err">' + esc(flash) + '</p>' : ''}
-  <div class="story"><div class="pname">${esc(pname)}</div>${html || '<p class="muted">…</p>'}</div>
-  <div class="choices">${choices}${extra}</div>`;
+  ${gated ? '<div class="gatetop">✦ Новый раунд · прочитайте заново ✦</div>' : ''}
+  <div class="story">${html || '<p class="muted">…</p>'}<div class="pname">${esc(pname)}</div></div>
+  <div class="choices">${choices}${gated ? '' : extra}</div>`;
   flash = '';
 
   document.getElementById('home').onclick = () => { save(); viewHome(); };
   document.getElementById('back').onclick = back;
+  document.getElementById('snd').onclick = () => { SND.toggle(); render(); };
   const tohome = document.getElementById('tohome'); if (tohome) tohome.onclick = () => viewHome();
-  app.querySelectorAll('[data-b]').forEach((b) => b.onclick = () => { const k = +b.dataset.b; if (k >= 1 && k <= bt.length) act(() => E.choose(k)); });
+  const toends = document.getElementById('toends'); if (toends) toends.onclick = () => viewEndings(() => render());
+  const gok = document.getElementById('gateok');
+  if (gok) gok.onclick = () => { st.gate.read = true; save(); SND.cue('tick'); render(); };
+  app.querySelectorAll('[data-b]').forEach((b) => b.onclick = () => {
+    const k = +b.dataset.b;
+    if (k >= 1 && k <= bt.length) act(() => E.choose(k), b.dataset.inline ? (bt[k - 1][0] === 'progress' ? 'progress' : 'inline') : bt[k - 1][0]);
+  });
   const inp = document.getElementById('inp');
   if (inp) inp.onsubmit = (e) => {
     e.preventDefault();
     let v = document.getElementById('iv').value.trim();
     if (!v) return;
     if (needInput.type === 'number' && !/^\d+$/.test(v)) { flash = 'Нужно целое число, 0 или больше.'; render(); return; }
-    if (needInput.type !== 'number') v = v.toLowerCase() === v ? v : v;   // passwords are typed as on the envelope
-    act(() => E.input(v));
+    act(() => E.input(v), 'input');
   };
   wireScoring();
+  SND.mood(SCEN, era, special && hist !== SPECIAL_AT); if (special) SPECIAL_AT = hist;
 
   // secret screens: cover until the right player holds the phone
   const sm = /Осторожно[^\n]*?(Книг|устройств)[^\n]*/.exec(plain);
   if (sm && revealed !== hist) {
-    secretEl.innerHTML = `<div class="card"><div class="lock">Тайный экран</div><p>${rich(sm[0]).replace(/<\/?p>/g, '')}</p>
+    secretEl.innerHTML = `<div class="sc"><div class="lock">✦ Тайный экран ✦</div><p>${rich(sm[0]).replace(/<\/?p[^>]*>/g, '')}</p>
       <p style="font-size:1rem;opacity:.75">Остальные не смотрят. Нажми, когда телефон у нужного игрока.</p>
       <button class="btn" id="reveal">Я готов(а), показать</button></div>`;
-    secretEl.hidden = false;
-    document.getElementById('reveal').onclick = () => { revealed = hist; secretEl.hidden = true; };
-  } else secretEl.hidden = true;
+    secretEl.hidden = false; SND.hush(true);
+    document.getElementById('reveal').onclick = () => { revealed = hist; secretEl.hidden = true; SND.hush(false); SND.cue('page'); };
+  } else { secretEl.hidden = true; SND.hush(false); }
 }
 function MFW_EOR() { return window.__EOR || {}; }
 

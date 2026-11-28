@@ -1,8 +1,8 @@
 // Offline cache: everything the game needs is stored on install, then served from the cache.
-const VERSION = '20261030-0848';
+const VERSION = '20261128-2157';
 const CACHE = 'mfw-' + VERSION;
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-180.png', 'icon-512.png',
-  'data/tr.bin', 'data/fear.bin', 'data/war.bin', 'data/disease.bin'];
+  'data/tr.bin', 'data/fear.bin', 'data/war.bin', 'data/disease.bin', 'fonts/OFL-Old-Standard-TT.txt', 'fonts/OFL-PT-Serif.txt', 'fonts/old-standard-tt-cyrillic-400-italic.woff2', 'fonts/old-standard-tt-cyrillic-400-normal.woff2', 'fonts/old-standard-tt-cyrillic-700-normal.woff2', 'fonts/old-standard-tt-latin-400-italic.woff2', 'fonts/old-standard-tt-latin-400-normal.woff2', 'fonts/old-standard-tt-latin-700-normal.woff2', 'fonts/pt-serif-cyrillic-400-italic.woff2', 'fonts/pt-serif-cyrillic-400-normal.woff2', 'fonts/pt-serif-cyrillic-700-normal.woff2', 'fonts/pt-serif-latin-400-italic.woff2', 'fonts/pt-serif-latin-400-normal.woff2', 'fonts/pt-serif-latin-700-normal.woff2'];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES.map((f) => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
