@@ -1132,7 +1132,7 @@ if (typeof window !== 'undefined') window.MFW = MFW;
 </script>
 <script>
 'use strict';
-const SALT = 'mDpp3LkwPRfZ/nBW2Z16lg==', ITER = 150000, VERSION = '20261128-2233';
+const SALT = 'rd9n9Y2mY5F08LQgTqO1Rg==', ITER = 150000, VERSION = '20261128-2233';
 const SCEN_INFO = {
   disease: { name: 'The Cost of Disease', ru: 'Цена болезни', sub: 'Жёлтая лихорадка, охотники и волки' },
   fear: { name: 'Fear of the Unknown', ru: 'Страх неизвестности', sub: 'Страх и политика, ведьмы и толпа' },
@@ -1380,7 +1380,15 @@ async function unlock(pass) {
   KEY = key; MFW.setTranslation({ TR: tr.TR, TRC: tr.TRC }); MFW.setEOR(tr.EOR); TRLOADED = true;
 }
 async function scenData(scen) {
-  if (!DATA[scen]) DATA[scen] = MFW.decodeData(await loadBlob(scen));
+  if (!DATA[scen]) {
+    try { DATA[scen] = MFW.decodeData(await loadBlob(scen)); }
+    catch (e) {
+      // the page and the data come from different site versions (an update arrived mid-session): reload once
+      if (e.name === 'OperationError' && !sessionStorage.getItem('mfw.reloaded')) { sessionStorage.setItem('mfw.reloaded', '1'); location.reload(); await new Promise(() => {}); }
+      throw e;
+    }
+    try { sessionStorage.removeItem('mfw.reloaded'); } catch (e) {}
+  }
   return DATA[scen];
 }
 
