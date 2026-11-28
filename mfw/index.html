@@ -1123,7 +1123,7 @@ if (typeof window !== 'undefined') window.MFW = MFW;
 </script>
 <script>
 'use strict';
-const SALT = 'M9LnIz9yx99V3Noy6X1FjA==', ITER = 150000, VERSION = '20261128-2157';
+const SALT = '8FZHDL95S6ioX24YLlPV9w==', ITER = 150000, VERSION = '20261128-2230';
 const SCEN_INFO = {
   disease: { name: 'The Cost of Disease', ru: 'Цена болезни', sub: 'Жёлтая лихорадка, охотники и волки' },
   fear: { name: 'Fear of the Unknown', ru: 'Страх неизвестности', sub: 'Страх и политика, ведьмы и толпа' },
@@ -1586,6 +1586,7 @@ function viewHome() {
   <div class="stack" style="gap:16px">
     <div class="cover stack" style="gap:6px"><div class="crest"><svg width="46" height="52" viewBox="0 0 46 52" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3h12M19 3v15L6 42a5 5 0 0 0 4.4 7h25.2A5 5 0 0 0 40 42L27 18V3"/><path d="M11 34h24" opacity=".6"/><circle cx="19" cy="41" r="2" fill="currentColor" stroke="none" opacity=".7"/><circle cx="26" cy="37" r="1.4" fill="currentColor" stroke="none" opacity=".6"/><circle cx="24" cy="44" r="1.2" fill="currentColor" stroke="none" opacity=".5"/></svg></div><div class="eyebrow">Книга историй · офлайн</div><h1>My Father's Work</h1><div class="fleuron">✶ ✶ ✶</div></div>
     ${info}
+    <button class="btn plain" id="intro"><span class="num">❧</span><span class="bt"><b style="font-family:var(--display)">Вступление и цель игры</b><span class="sub">Зачитать новым игрокам</span></span></button>
     <button class="btn plain" id="ends"><span class="num">✦</span><span class="bt"><b style="font-family:var(--display)">Концовки</b><span class="sub">Открыто ${got} из ${TOTAL_ENDINGS}</span></span></button>
     <div class="stack"><h2>${saved ? 'Или новая партия' : 'Новая партия'}</h2>
       <p class="hint" style="margin:0">${saved ? 'Новая партия заменит сохранённую.' : 'Партия сохраняется в телефоне после каждого нажатия.'}</p>
@@ -1608,12 +1609,44 @@ function viewHome() {
   const c = document.getElementById('cont'); if (c) c.onclick = () => { SND.cue('page'); resume(); };
   document.getElementById('new').onclick = () => viewSetup();
   document.getElementById('ends').onclick = () => viewEndings(viewHome);
+  document.getElementById('intro').onclick = () => { let sc = null; try { sc = MFW.CLS2SCEN[JSON.parse(LS.get(SAVE)).cls]; } catch (e) {} viewIntro(sc, viewHome); };
   app.querySelectorAll('[data-th]').forEach((b) => b.onclick = () => { setPref('theme', b.dataset.th); viewHome(); });
   app.querySelectorAll('[data-fs]').forEach((b) => b.onclick = () => { setPref('fs', +b.dataset.fs); viewHome(); });
   app.querySelectorAll('[data-snd]').forEach((b) => b.onclick = () => { SND.set(b.dataset.snd === '1'); viewHome(); });
   document.getElementById('vol').oninput = (e) => { setPref('vol', +e.target.value); SND.volume(); };
   document.getElementById('vol').onchange = () => SND.cue('tick');
   SND.mood(null);
+}
+
+// Read-aloud intro for new players: rulebook p.1 opening, p.4 Goal (Паша's translations), scenario box blurb (p.3).
+const INTRO_TEXT = [
+  'Стены были уставлены железными стеллажами, и каждая металлическая полка ломилась от стеклянных банок с формальдегидом и жуткими диковинами внутри. По массивным плитам из камня и дерева были разбросаны безупречные латунные инструменты и благородные металлы такого качества, какого я прежде и не видывал, и их края были остры от частого употребления. Но вскоре мой взгляд притянул крепкий письменный стол: его карнизы из красного дерева были инкрустированы тонкими полосками меди, а в центре лежала потрёпанная книга в кожаном переплёте. Дневник моего отца. Он перешёл ко мне и хранил годы знаний и бесчисленные опыты. И в этом обветшалом томе, на жемчужном пергаменте, пожелтевшем по истрёпанным краям, виднелись чёткие росчерки пера безумного гения. Ими был намечен тот грандиозный проект, который он так и не смог завершить за одну жизнь: его magnum opus.',
+  'Я и не заметил, как у меня задрожали руки, прижимавшие книгу к груди. Я вдруг ощутил и право собственности на эти научные наброски, так изящно нацарапанные на ветхих листах, и тревогу за них. Именно в тот миг родилась моя одержимость: я верну этой лаборатории былое великолепие и посвящу жизнь тому, чтобы завершить дело моего отца!',
+];
+const GOAL_TEXT = [
+  'В My Father\'s Work игроки становятся соперничающими безумными учёными. Каждому досталась страница из отцовского дневника и огромное поместье для их коварных опытов. Очки зарабатывают, завершая Эксперименты, помогая Городу в его начинаниях, улучшая свои зловещие Поместья и, если повезёт, завершая Шедевр (Masterwork) отца.',
+  'Но придётся балансировать между учёбой и активными опытами, ведь в конце каждого Поколения все Эксперименты и Ресурсы игроков теряются во времени. Их ребёнок начинает заново, и у него остаются только Записанные знания (Journaled Knowledge) и Поместье, которые ему завещали. А раз игра длится три Поколения, игроки неизбежно поднимут горожан на разъярённые толпы или скатятся в безумие из-за своих этически сомнительных творений.',
+  'Побеждает игрок с наибольшим числом очков по итогам трёх Поколений. Он становится самым почитаемым, внушающим страх и гениальным учёным, какого только знал мир!',
+];
+const BOX_TEXT = {
+  disease: ['Жёлтая лихорадка поразила деревню…', 'Каждый раз, отправляясь в её мрачные пределы, юные наследники прижимали ко рту и носу тканевый платок, чтобы уберечься от миазмов. Это казалось идеальным, пусть и жутким, фоном, чтобы продвинуть ужасное дело их отца.'],
+  fear: ['Край был полон суеверных традиций…', '…традиций, которые плохо уживались с суровым нравственным компасом Церкви. Обвинения в колдовстве и вуду вспыхивали всё яростнее, а паранойя мешала наследникам спокойно работать.'],
+  war: ['Призрак войны витал над маленькой деревней…', 'Наследники испытывали тревогу и в то же время воодушевление, начиная понимать, какую пользу война может принести их исследованиям. Быть может, помогая разрешить конфликт, они смогут продвинуть и свои научные изыскания…'],
+};
+function viewIntro(scen, onNext, nextLabel) {
+  secretEl.hidden = true;
+  const P = (l) => l.map((t) => '<p>' + esc(t) + '</p>').join('');
+  const box = scen && BOX_TEXT[scen];
+  app.innerHTML = `
+  <div class="bar"><button class="chip" id="bk">${nextLabel ? '☰' : '← Назад'}</button><div class="title"><small>Читать вслух</small>Вступление</div><span style="min-width:40px"></span></div>
+  <div class="story"><h3 class="ttl">Дело моего отца</h3><div class="fleuron">✶ ✶ ✶</div><div style="font-style:italic">${P(INTRO_TEXT)}</div></div>
+  <div class="story" style="margin-top:14px"><h3 class="ttl">Цель игры</h3><div class="fleuron">✶ ✶ ✶</div>${P(GOAL_TEXT)}</div>
+  ${box ? `<div class="story" style="margin-top:14px"><h3 class="ttl">${esc(SCEN_INFO[scen].name)}</h3><div class="fleuron">✶ ✶ ✶</div><p><b>${esc(box[0])}</b></p>${P([box[1]])}</div>` : ''}
+  <p class="pname" style="text-align:left;font-size:.7rem">Правила, с. 1 и 4${box ? '; текст с коробки сценария, с. 3' : ''}.</p>
+  <div class="choices"><button class="btn primary center" id="next">${nextLabel || 'Готово'}</button></div>`;
+  document.getElementById('bk').onclick = nextLabel ? () => viewHome() : onNext;
+  document.getElementById('next').onclick = () => { SND.cue('page'); onNext(); window.scrollTo(0, 0); };
+  window.scrollTo(0, 0);
 }
 
 // Endings, spoiler-free: an ending stays a sealed blank until it has been reached at the table.
@@ -1677,7 +1710,7 @@ function viewSetup() {
         const d = await scenData(s.scen);
         SCEN = s.scen;
         E = MFW.newState(s.scen, d, names, s.players.map((p) => p.g), s.town || 'Вороново');
-        E.st.history = []; E.st.era = { g: 0, y: 0 }; revealed = -1; save(); SND.cue('page'); render(); window.scrollTo(0, 0);
+        E.st.history = []; E.st.era = { g: 0, y: 0 }; revealed = -1; save(); SND.cue('page'); viewIntro(s.scen, () => render(), 'К подготовке');
       } catch (ex) { err.textContent = 'Не получилось начать: ' + ex.message; console.error(ex); }
     };
   };
