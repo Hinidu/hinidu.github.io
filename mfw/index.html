@@ -115,6 +115,15 @@ button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .icon { font-family: var(--sans); font-size: .8em; background: color-mix(in srgb, var(--brass) 14%, transparent); border: 1px solid color-mix(in srgb, var(--brass) 45%, transparent); border-radius: 6px; padding: 0 5px; white-space: nowrap; }
 .ilink { font-family: var(--display); font-size: .85em; font-weight: 700; background: var(--accent); color: var(--accent-ink); border: 1px solid var(--brass2); border-radius: 50%; min-width: 1.8em; height: 1.8em; padding: 0 4px; margin: 0 3px; vertical-align: .05em; }
 .ilink.locked { background: transparent; color: var(--muted); border-style: dashed; border-color: var(--muted); }
+.hub { margin: 0 0 12px; display: grid; gap: 10px; }
+.hub > .ph { font-family: var(--display); font-size: .74rem; letter-spacing: .2em; text-transform: uppercase; color: var(--panel-edge); font-weight: 700; margin: 2px 0 -2px; }
+.hub > .ph::before { content: "⚙ "; letter-spacing: 0; }
+.hcard { font-family: var(--sans); font-size: calc(var(--fs) * .88); line-height: 1.5; background: var(--panel); color: var(--panel-ink); border-radius: 10px; padding: 11px 13px; border: 1px solid color-mix(in srgb, var(--panel-edge) 40%, transparent); border-left: 4px solid var(--panel-edge); display: grid; gap: 8px; }
+.hcard.fresh { border-left-color: var(--fresh); margin-left: 0; padding-left: 13px; }
+.hcard .ht { font-family: var(--display); font-weight: 700; font-size: 1.08em; line-height: 1.3; color: var(--ink); }
+.hcard .ht .icon { display: none; }
+.btn.hb { display: flex; align-items: center; font-family: var(--sans); font-size: .95em; padding: 9px 12px; border-radius: 9px; box-shadow: none; }
+.btn.hb[disabled] { opacity: .45; border-style: dashed; }
 /* "new this round" marks */
 .fresh { border-left: 3px solid var(--fresh); padding-left: 8px; margin-left: -11px; }
 .fl { background: var(--fresh-bg); box-decoration-break: clone; -webkit-box-decoration-break: clone; border-radius: 3px; padding: 1px 2px; }
@@ -1123,7 +1132,7 @@ if (typeof window !== 'undefined') window.MFW = MFW;
 </script>
 <script>
 'use strict';
-const SALT = '8FZHDL95S6ioX24YLlPV9w==', ITER = 150000, VERSION = '20261128-2230';
+const SALT = 'mDpp3LkwPRfZ/nBW2Z16lg==', ITER = 150000, VERSION = '20261128-2233';
 const SCEN_INFO = {
   disease: { name: 'The Cost of Disease', ru: 'Цена болезни', sub: 'Жёлтая лихорадка, охотники и волки' },
   fear: { name: 'Fear of the Unknown', ru: 'Страх неизвестности', sub: 'Страх и политика, ведьмы и толпа' },
@@ -1451,6 +1460,53 @@ function rich(s) {
     return '<p' + (nf ? ' class="fresh"' : '') + '>' + hs.join('<br>') + '</p>';
   }).join('');
 }
+// HUB as cards: each "[Storybook] Title" item (or paragraph) becomes its own block, with its buttons inside it.
+let HUB_LABELS = [], HUB_NUMS = new Set();
+const ICON_HEAD = /^\[(StorybookToken|Storybook|storybook)\]/;
+function hubHtml(s) {
+  const chunks = [];
+  for (const p of s.split(/\n{2,}/).map((x) => x.trim()).filter(Boolean)) {
+    let cur = [];
+    for (const l of p.split('\n')) {
+      if (ICON_HEAD.test(l.trim()) && cur.length) { chunks.push(cur); cur = []; }
+      cur.push(l);
+    }
+    if (cur.length) chunks.push(cur);
+  }
+  return chunks.map((ls) => {
+    let title = '';
+    const f = ls[0].trim();
+    if (ls.length > 1 && (ICON_HEAD.test(f) || (f.length <= 60 && !/[.,:;]$/.test(f) && !/\[\d/.test(f)))) { title = ls.shift().replace(ICON_HEAD, '').trim(); }
+    const btns = [];
+    let nf = 0;
+    const keyOf = (l) => { const k = pkey(l); if (!/\p{L}{3}/u.test(k)) return null; PCTX.all.push(k); return k; };
+    const tk = title ? keyOf(ICON_HEAD.test(f) ? f : title) : null;
+    const tFresh = tk && PCTX.prev && !PCTX.prev.has(tk);
+    if (tFresh) nf++;
+    const body = ls.map((l) => {
+      const k = keyOf(l);
+      // take the buttons out of the sentence: "[2] нажмите здесь" becomes a button under the text
+      let t = l.replace(/\s*\[(\d{1,2})\]\s*/g, (a, n) => { btns.push(+n); HUB_NUMS.add(+n); return ' \u0001' + n + '\u0001 '; });
+      t = t.replace(/\u0001(\d+)\u0001\s*([^\u0001]*)/g, (a, n, rest) => {
+        const lb = (HUB_LABELS[n - 1] || '').trim();
+        const r = rest.trim();
+        if (lb && r.toLowerCase().startsWith(lb.slice(0, 12).toLowerCase())) return r.slice(Math.min(r.length, lb.length)).replace(/^[\s.…]+/, '');
+        return rest;
+      }).replace(/[\s,—–-]+$/, '').trim();
+      if (!t || !/\p{L}/u.test(t)) return '';
+      const fresh = k && PCTX.prev && !PCTX.prev.has(k);
+      if (fresh) nf++;
+      return fresh ? '<span class="fl"><span class="newtag">новое</span>' + richLine(t) + '</span>' : richLine(t);
+    }).filter(Boolean).join('<br>');
+    const bh = btns.map((n) => {
+      const lb = (HUB_LABELS[n - 1] || 'нажмите здесь').replace(/^[\s—–-]+/, '').replace(/[.…]+$/, '');
+      const L = lb.charAt(0).toUpperCase() + lb.slice(1);
+      return PCTX.gated ? `<button class="btn hb" disabled><span class="num">${n}</span><span class="bt">${esc(L)}</span></button>`
+        : `<button class="btn hb" data-b="${n}" data-inline="1"><span class="num">${n}</span><span class="bt">${esc(L)}</span></button>`;
+    }).join('');
+    return `<div class="hcard${nf ? ' fresh' : ''}">${title ? `<div class="ht">${tFresh ? '<span class="newtag">новое</span>' : ''}${richLine(title)}</div>` : ''}${body ? `<div class="hb-body">${body}</div>` : ''}${bh}</div>`;
+  }).join('');
+}
 // English names of icons, so they match the components in the box
 const ICON_EN = { Creepy: 'Creepy', StorybookToken: 'Storybook token', HeartToken: 'Heart token', Insanity: 'Insanity', AngryMob: 'Angry Mob',
   WeaponToken: 'Weapon token', WoodenFigureToken: 'Wooden Figure token', ShieldToken: 'Shield token', SickleToken: 'Sickle token',
@@ -1741,6 +1797,7 @@ function render() {
   ICON_SEEN = new Set();
   const labels = bt.map(([kind, i]) => (kind === 'link' || kind === 'enchant') ? fix(String(st.screen[i][1])).replace(/\*\*/g, '') : '');
   const conds = conditions(body0, labels);
+  HUB_LABELS = labels; HUB_NUMS = new Set();
   const seen = new Set();
   const body = body0.map((ln, k) => (k === 0 ? ln : annotate(ln, seen)));
   const hasHub = body.some((ln) => ln.startsWith('[HUB PANEL] '));
@@ -1758,8 +1815,8 @@ function render() {
     if ((m = /^\[(HUB PANEL|SETUP PANEL|SETUP POPUP)\] ([\s\S]*)$/.exec(ln))) {
       flushP();
       const t = { 'HUB PANEL': 'HUB', 'SETUP PANEL': 'Подготовка', 'SETUP POPUP': 'Подготовка' }[m[1]];
-      PCTX.hub = m[1] === 'HUB PANEL';
-      html += `<div class="panel"><div class="ph">${t}</div>${rich(m[2])}</div>`; PCTX.hub = false; continue;
+      if (m[1] === 'HUB PANEL') { PCTX.hub = true; html += `<div class="hub"><div class="ph">${t}</div>${hubHtml(m[2])}</div>`; PCTX.hub = false; continue; }
+      html += `<div class="panel"><div class="ph">${t}</div>${rich(m[2])}</div>`; continue;
     }
     if ((m = /^\[POPUP\] ([\s\S]*?): ([\s\S]*)$/.exec(ln))) { flushP(); html += `<div class="panel"><div class="ph">${esc(m[1])}</div>${rich(m[2])}</div>`; continue; }
     if ((m = /^\[POPUP ([^\]]*)\] ([\s\S]*)$/.exec(ln))) { flushP(); html += `<div class="panel"><div class="ph">${esc(m[1])}</div>${rich(m[2])}</div>`; continue; }
@@ -1802,6 +1859,7 @@ function render() {
   let choices = '';
   bt.forEach(([kind, i], j0) => {
     const it = st.screen[i], j = j0 + 1;
+    if (HUB_NUMS.has(j)) return;
     let lbl = '', pre = '', primary = bt.length === 1;
     if (kind === 'link' || kind === 'enchant') lbl = labels[j0];
     else if (kind === 'bid') {
